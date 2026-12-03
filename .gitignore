@@ -1,3 +1,6 @@
+# Release binaries (shipped through GitHub Releases)
+release/
+
 # Android
 android-app/.gradle/
 android-app/build/
