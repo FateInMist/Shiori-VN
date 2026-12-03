@@ -22,6 +22,7 @@
   --brand:#7BBDEE;
   --brand-ink:#082234;
   --brand-soft:rgba(123,189,238,.14);
+  --tab-fill:rgba(123,189,238,.26);
 
   --shadow:0 14px 34px rgba(0,0,0,.45);
   --shadow-soft:0 6px 18px rgba(0,0,0,.32);
@@ -55,6 +56,7 @@ html[data-theme="light"]{
   --brand:#2E77B8;
   --brand-ink:#FFFFFF;
   --brand-soft:#DCEAF7;
+  --tab-fill:rgba(46,119,184,.16);
 
   --shadow:0 10px 28px rgba(18,50,88,.12);
   --shadow-soft:0 4px 14px rgba(18,50,88,.08);
@@ -299,9 +301,11 @@ html[data-theme="light"] .tabbar{ background:rgba(255,255,255,.88); }
   color:var(--ink-3); font-size:10.5px; font-weight:650;
   transition:background .2s, color .2s;
 }
-.tab-ico{ width:23px; height:23px; display:block; }
+.tab-ico{ width:24px; height:24px; display:block; transition:transform .2s var(--ease); }
 .tab-ico svg{ width:100%; height:100%; }
 .tab.is-on{ background:var(--brand-soft); color:var(--brand); }
+.tab.is-on .tab-ico{ transform:translateY(-1px); }
+.tab.is-on .tab-ico svg *{ fill:var(--tab-fill); }
 .tab:active{ opacity:.7; }
 
 /* ---------- search ---------- */

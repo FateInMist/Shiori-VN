@@ -25,10 +25,10 @@
 
   /* ---------------- icons ---------------- */
   const ICONS = {
-    home: '<path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"/><path d="M9.6 20.6v-5.9h4.8v5.9"/>',
-    calendar: '<rect x="3.5" y="5.2" width="17" height="15.3" rx="3.2"/><path d="M8 3.4v3.4M16 3.4v3.4M3.5 9.9h17"/><path d="M7.5 13.4h2M11 13.4h2M14.5 13.4h2M7.5 16.6h2M11 16.6h2"/>',
-    heart: '<path d="M12 20.2s-7.4-4.4-7.4-9.4A4.25 4.25 0 0 1 12 7.9a4.25 4.25 0 0 1 7.4 2.9c0 5-7.4 9.4-7.4 9.4z"/>',
-    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/>',
+    compass: '<circle cx="12" cy="12" r="8.5"/><path d="M16 8 13.4 13.4 8 16 10.6 10.6z"/>',
+    calendar: '<rect x="3.4" y="5.2" width="17.2" height="15.4" rx="4.2"/><path d="M8 3.3v3.6M16 3.3v3.6M3.4 10.3h17.2"/><path d="M8.3 13.9h2.2M13.5 13.9h2.2M8.3 17.2h2.2M13.5 17.2h2.2"/>',
+    bookmark: '<path d="M6.6 4.9a2 2 0 0 1 2-2h6.8a2 2 0 0 1 2 2v15.6l-5.4-3.8-5.4 3.8z"/>',
+    user: '<circle cx="12" cy="8.2" r="3.9"/><path d="M4.9 20.5c0-3.6 3.2-5.9 7.1-5.9s7.1 2.3 7.1 5.9"/>',
     search: '<circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.4 4.4"/>',
     chevL: '<path d="M14.6 4.8 7.4 12l7.2 7.2"/>',
     chevR: '<path d="M9.4 4.8 16.6 12l-7.2 7.2"/>',
@@ -2196,7 +2196,7 @@
       '</div></div>' +
 
       '<div class="set-group"><h3>关于</h3><div class="set-card">' +
-        '<div class="set-row"><div class="set-ico">' + icon('tag') + '</div><div class="set-main"><div class="set-name">Shiori v0.1 · b109</div>' +
+        '<div class="set-row"><div class="set-ico">' + icon('tag') + '</div><div class="set-main"><div class="set-name">Shiori v0.1 · b110</div>' +
         '<div class="set-desc">数据来自 VNDB Kana API · 原型仅演示界面与交互</div></div></div>' +
         '<div class="set-row" data-act="open-vndb"><div class="set-ico">' + icon('link') + '</div><div class="set-main"><div class="set-name">VNDB 官网</div>' +
         '<div class="set-desc">非官方应用，数据版权归 VNDB 及贡献者</div></div>' +
@@ -2337,6 +2337,9 @@
     appEl.classList.toggle('is-detail', !isTab);
     appEl.classList.toggle('is-search', name === 'search');
     $$('.tab', tabbar).forEach(t => t.classList.toggle('is-on', t.dataset.tab === name));
+    $$('.tab-ico[data-icon]', tabbar).forEach(el => {
+      if (!el.firstChild) el.innerHTML = icon(el.dataset.icon);
+    });
   }
 
   async function route() {
