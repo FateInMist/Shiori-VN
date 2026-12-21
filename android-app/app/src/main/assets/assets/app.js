@@ -2196,7 +2196,7 @@
       '</div></div>' +
 
       '<div class="set-group"><h3>关于</h3><div class="set-card">' +
-        '<div class="set-row"><div class="set-ico">' + icon('tag') + '</div><div class="set-main"><div class="set-name">Shiori v0.1 · b110</div>' +
+        '<div class="set-row"><div class="set-ico">' + icon('tag') + '</div><div class="set-main"><div class="set-name">Shiori v0.1 · b113</div>' +
         '<div class="set-desc">数据来自 VNDB Kana API · 原型仅演示界面与交互</div></div></div>' +
         '<div class="set-row" data-act="open-vndb"><div class="set-ico">' + icon('link') + '</div><div class="set-main"><div class="set-name">VNDB 官网</div>' +
         '<div class="set-desc">非官方应用，数据版权归 VNDB 及贡献者</div></div>' +
