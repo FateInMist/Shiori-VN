@@ -225,6 +225,22 @@
 
   const DICT = {
     zh: {
+      'common.no_items': '暂无内容',
+      'pro.not_found': '没有找到这个开发商', 'pro.sort_by_rating': '按评分排序',
+      'pro.n_vns': '{n} 部作品', 'pro.aliases': '别名：', 'pro.desc': '简介',
+      'pro.links': '相关链接', 'pro.type.co': '公司', 'pro.type.ng': '同人社团', 'pro.type.oth': '其他',
+      'pro.employee': '职员', 'pro.hq': '所在地',
+      'trait.not_found': '没有找到这个属性', 'trait.n_chars': '{n} 个角色',
+      'trait.group': '分组', 'trait.parent': '上级属性', 'trait.children': '下级属性 · {n}',
+      'trait.chars': '拥有该属性的角色 · {n}', 'trait.sexual': '性内容',
+      'trait.applicable': '适用于角色', 'trait.aliases': '别名：',
+      'log.title': '游玩记录', 'log.started': '开始日期', 'log.finished': '通关日期',
+      'log.not_started': '未记录开始日期', 'log.not_finished': '未记录通关日期',
+      'log.set_started': '设置开始日期', 'log.set_finished': '设置通关日期',
+      'log.clear_date': '清除日期', 'log.today': '今天', 'log.saved': '日期已保存',
+      'log.signin_hint': '连接 VNDB 后会把日期写回你的收藏列表', 'log.local_only': '未登录：日期只保存在这台设备',
+      'log.pick': '选择日期', 'log.err_future': '日期不能晚于今天',
+      'log.err_order': '通关日期不能早于开始日期',
       'nav.home': '推荐', 'nav.calendar': '发售', 'nav.library': '收藏', 'nav.me': '我的',
       'app.title': 'Shiori · VNDB',
       'common.loading': '加载中', 'common.more_failed': '加载更多失败', 'common.retry': '重试',
@@ -344,6 +360,22 @@
       'title_lang_sheet_sub': '详情页主标题、章节列表用哪种语言', 'title_lang_set': '标题语言：{name}',
     },
     en: {
+      'common.no_items': 'Nothing here yet',
+      'pro.not_found': 'Producer not found', 'pro.sort_by_rating': 'Sorted by rating',
+      'pro.n_vns': '{n} titles', 'pro.aliases': 'Aliases: ', 'pro.desc': 'Description',
+      'pro.links': 'Links', 'pro.type.co': 'Company', 'pro.type.ng': 'Doujin circle', 'pro.type.oth': 'Other',
+      'pro.employee': 'Employees', 'pro.hq': 'Headquarters',
+      'trait.not_found': 'Trait not found', 'trait.n_chars': '{n} characters',
+      'trait.group': 'Group', 'trait.parent': 'Parent trait', 'trait.children': 'Sub-traits · {n}',
+      'trait.chars': 'Characters with this trait · {n}', 'trait.sexual': 'Sexual',
+      'trait.applicable': 'Applies to characters', 'trait.aliases': 'Aliases: ',
+      'log.title': 'Play log', 'log.started': 'Started', 'log.finished': 'Finished',
+      'log.not_started': 'No start date', 'log.not_finished': 'No finish date',
+      'log.set_started': 'Set start date', 'log.set_finished': 'Set finish date',
+      'log.clear_date': 'Clear date', 'log.today': 'Today', 'log.saved': 'Date saved',
+      'log.signin_hint': 'Sign in to VNDB to write dates back', 'log.local_only': 'Saved on this device only',
+      'log.pick': 'Pick a date', 'log.err_future': 'Date cannot be in the future',
+      'log.err_order': 'Finish date cannot be before start date',
       'nav.home': 'Discover', 'nav.calendar': 'Releases', 'nav.library': 'Library', 'nav.me': 'Me',
       'app.title': 'Shiori · VNDB',
       'common.loading': 'Loading', 'common.more_failed': 'Failed to load more', 'common.retry': 'Retry',
@@ -681,6 +713,36 @@
     if (d) out = out + ' ' + d + ' 日';
     return out;
   }
+  /* 游玩日期：登录时写回 VNDB rlist，同时在本机留一份副本供离线显示 */
+  function datesKey(id) { return 'vndates:' + id; }
+  function getLocalDates(id) {
+    try {
+      const raw = localStorage.getItem(datesKey(id));
+      const o = raw ? JSON.parse(raw) : null;
+      return { started: (o && o.started) || null, finished: (o && o.finished) || null };
+    } catch (e) { return { started: null, finished: null }; }
+  }
+  function setLocalDates(id, started, finished) {
+    try {
+      if (started || finished) localStorage.setItem(datesKey(id), JSON.stringify({ started: started || null, finished: finished || null }));
+      else localStorage.removeItem(datesKey(id));
+    } catch (e) { /* 忽略 */ }
+  }
+  /* VNDB 的日期是 YYYY-MM-DD 字符串，也可能只有 YYYY-MM */
+  function vndbDateText(s) {
+    if (!s) return '';
+    const parts = String(s).split('-');
+    if (curLang() === 'en') return parts.join('.');
+    if (parts.length >= 3) return parts[0] + ' 年 ' + Number(parts[1]) + ' 月 ' + Number(parts[2]) + ' 日';
+    if (parts.length === 2) return parts[0] + ' 年 ' + Number(parts[1]) + ' 月';
+    return parts[0] + ' 年';
+  }
+  function todayIso() {
+    const d = new Date();
+    const p = (n) => (n < 10 ? '0' + n : String(n));
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
   /* 我的时长：VNDB 没有写入接口，只存本机 */
   function myLengthKey(id) { return 'vnlen:' + id; }
   function getMyLength(id) {
@@ -1656,6 +1718,8 @@
     const myLen = getMyLength(vn.id);
     const myLenPill = '<button class="pill ghost" id="myLenPill" data-act="my-length">' + icon('clock') +
       esc(myLen ? t('detail.my_length', { v: myLengthText(myLen) }) : t('detail.log_length')) + '</button>';
+    /* 开始 / 通关日期：登录后写回 VNDB rlist */
+    const logPill = '<button class="pill ghost" id="logPill" data-act="play-log">' + icon('clock') + esc(t('log.title')) + '</button>';
 
     screen.innerHTML =
       '<div class="detail">' +
@@ -1681,6 +1745,7 @@
               '<span class="pill ghost">' + esc(yearOf(vn.released)) + '</span>' +
               lengthPill +
               myLenPill +
+              logPill +
             '</div>' +
             '<div class="d-actions">' +
               '<button class="btn primary" data-act="list">' + icon('plus') + esc(t('detail.add_list')) + '</button>' +
@@ -1719,6 +1784,7 @@
     }
     paintTab('about');
     refreshFavUi(vn);
+    refreshLogUi(vn);
 
     $('.detail').addEventListener('click', (e) => {
       const act = e.target.closest('[data-act]');
@@ -1727,13 +1793,19 @@
       if (act.dataset.act === 'fav' || act.dataset.act === 'list') openListSheet(vn);
       if (act.dataset.act === 'vote') openVoteSheet(vn);
       if (act.dataset.act === 'my-length') openMyLengthSheet(vn);
+      if (act.dataset.act === 'play-log') openPlayLogSheet(vn);
       if (act.dataset.act === 'open-vndb') openExternal('https://vndb.org/' + vn.id);
     });
   }
 
   function aboutHtml(vn) {
     const rating = ratingOf(vn);
-    const devs = (vn.developers || []).map(d => d.name).join(' / ');
+    const devList = vn.developers || [];
+    const devs = devList.map(d => d.name).join(' / ');
+    /* 开发商名字做成可点，进入开发商页 */
+    const devsHtml = devList.length
+      ? devList.map(d => '<button class="link-inline" data-pro="' + esc(d.id) + '">' + esc(d.name) + '</button>').join('<span style="color:var(--ink-3)"> / </span>')
+      : '—';
     const tags = (vn.tags || []).filter(t => t.spoiler === 0).sort((a, b) => b.rating - a.rating);
     const contTags = tags.filter(t => t.category === 'cont').slice(0, 14);
     const eroTags = tags.filter(t => t.category === 'ero').slice(0, 8);
@@ -1757,7 +1829,7 @@
       '<div class="info-card">' +
         row(t('info.orig_title'), vn.alttitle || (vn.titles || []).filter(x => x.main).map(x => x.title)[0] || '—') +
         row(t('info.released'), dateCn(vn.released) + (vn.devstatus != null && t(DEVSTATUS[vn.devstatus]) !== DEVSTATUS[vn.devstatus] ? ' · ' + t(DEVSTATUS[vn.devstatus]) : '')) +
-        row(t('info.developer'), devs || '—') +
+        rowHtml(t('info.developer'), devsHtml) +
         row(t('info.platform'), platformText(vn.platforms)) +
         row(t('info.languages'), langText(vn.languages)) +
         row(t('info.length'), lengthText(vn)) +
@@ -1774,6 +1846,11 @@
 
   function row(k, v) {
     return '<div class="info-row"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>';
+  }
+
+  /* 值本身是已转义好的 HTML，不能再 esc 一次 */
+  function rowHtml(k, html) {
+    return '<div class="info-row"><div class="k">' + esc(k) + '</div><div class="v">' + html + '</div></div>';
   }
 
   function bindAbout(vn) {
@@ -1960,11 +2037,11 @@
         user: state.user.id,
         filters: ['id', '=', vn.id],
         results: 1,
-        fields: 'id,vote,labels{id,label}',
+        fields: 'id,vote,started,finished,labels{id,label}',
       }, { ttl: TTL.ulist, token: state.token });
       const it = (data.results || [])[0];
       const st = it ? ((it.labels || []).map(l => l.id).find(id => LIST_STATUS[id]) || 0) : 0;
-      const obj = { inList: !!it, status: st, vote: it ? it.vote : null };
+      const obj = { inList: !!it, status: st, vote: it ? it.vote : null, started: it ? it.started : null, finished: it ? it.finished : null };
       listState.set(vn.id, obj);
       return obj;
     } catch (e) { return null; }
@@ -2072,6 +2149,121 @@
     if (!el) return;
     const v = getMyLength(vn.id);
     el.innerHTML = icon('clock') + esc(v ? t('detail.my_length', { v: myLengthText(v) }) : t('detail.log_length'));
+  }
+
+
+  /* ---------------- 游玩记录（开始 / 通关日期） ---------------- */
+  async function saveRlistDates(vn, started, finished) {
+    const patch = {};
+    if (started !== undefined) patch.started = started || null;
+    if (finished !== undefined) patch.finished = finished || null;
+    if (!Object.keys(patch).length) return;
+    await api('/rlist/' + vn.id, patch, { method: 'PATCH', token: state.token });
+    const prev = listState.get(vn.id) || { inList: true, status: 0, vote: null };
+    listState.set(vn.id, Object.assign({}, prev, {
+      started: patch.started !== undefined ? patch.started : prev.started,
+      finished: patch.finished !== undefined ? patch.finished : prev.finished,
+    }));
+    invalidatePath('/ulist');
+  }
+
+  function openPlayLogSheet(vn) {
+    const local = getLocalDates(vn.id);
+    const remote = listState.get(vn.id) || {};
+    let started = remote.started || local.started || '';
+    let finished = remote.finished || local.finished || '';
+    const online = !!state.token;
+
+    const dateRow = (key, value, label) =>
+      '<div class="info-row" style="align-items:center">' +
+        '<div class="k">' + esc(label) + '</div>' +
+        '<div class="v" style="display:flex;align-items:center;gap:8px">' +
+          '<input type="date" id="log-' + key + '" value="' + esc(value) + '" max="' + todayIso() + '"' +
+            ' style="flex:1;min-width:0;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);font-size:13px">' +
+          (value ? '<button class="chip" data-clr="' + key + '">' + esc(t('common.clear')) + '</button>' : '') +
+        '</div>' +
+      '</div>';
+
+    openSheet(
+      '<h2>' + esc(t('log.title')) + '</h2><div class="s-sub">' + esc(vn.title) + '</div>' +
+      '<div class="info-card" style="margin-top:12px">' +
+        dateRow('started', started, t('log.started')) +
+        dateRow('finished', finished, t('log.finished')) +
+      '</div>' +
+      '<div class="hint" style="text-align:left">' +
+        esc(online ? t('log.signin_hint') : t('log.local_only')) +
+      '</div>' +
+      '<div class="opt-row" style="margin-top:10px">' +
+        '<button class="opt" data-quick="started">' + esc(t('log.today')) + ' · ' + esc(t('log.started')) + '</button>' +
+        '<button class="opt" data-quick="finished">' + esc(t('log.today')) + ' · ' + esc(t('log.finished')) + '</button>' +
+      '</div>' +
+      '<div class="sheet-foot">' +
+        '<button class="btn" data-act="cancel">' + esc(t('common.cancel')) + '</button>' +
+        '<button class="btn primary" data-act="log-save">' + esc(t('common.save')) + '</button>' +
+      '</div>',
+      (root) => {
+        const readInputs = () => ({
+          started: (root.querySelector('#log-started') || {}).value || '',
+          finished: (root.querySelector('#log-finished') || {}).value || '',
+        });
+        root.addEventListener('click', async (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          if (b.dataset.quick) {
+            const el = root.querySelector('#log-' + b.dataset.quick);
+            if (el) el.value = todayIso();
+            return;
+          }
+          if (b.dataset.clr) {
+            const el = root.querySelector('#log-' + b.dataset.clr);
+            if (el) el.value = '';
+            return;
+          }
+          if (b.dataset.act === 'cancel') { closeSheet(); return; }
+          if (b.dataset.act !== 'log-save') return;
+
+          const v = readInputs();
+          if (v.started && v.started > todayIso()) { toast(t('log.err_future')); return; }
+          if (v.finished && v.finished > todayIso()) { toast(t('log.err_future')); return; }
+          if (v.started && v.finished && v.finished < v.started) { toast(t('log.err_order')); return; }
+
+          b.disabled = true;
+          b.textContent = t('common.saving');
+          try {
+            setLocalDates(vn.id, v.started || null, v.finished || null);
+            if (online) {
+              /* 只提交有变化的字段，避免覆盖别人在网站上改的其它日期 */
+              const patchStart = (v.started || null) !== (remote.started || null) ? (v.started || null) : undefined;
+              const patchFinish = (v.finished || null) !== (remote.finished || null) ? (v.finished || null) : undefined;
+              if (patchStart !== undefined || patchFinish !== undefined) {
+                await saveRlistDates(vn, patchStart, patchFinish);
+              }
+            }
+            closeSheet();
+            refreshLogUi(vn);
+            toast(t('log.saved'));
+          } catch (err) {
+            b.disabled = false;
+            b.textContent = t('common.save');
+            toast(err.status === 401 ? t('common.login_expired') : t('common.save_failed', { msg: err.message }));
+          }
+        });
+      }
+    );
+  }
+
+  function refreshLogUi(vn) {
+    const el = $('#logPill');
+    if (!el) return;
+    const local = getLocalDates(vn.id);
+    const remote = listState.get(vn.id) || {};
+    const s = remote.started || local.started;
+    const f = remote.finished || local.finished;
+    const label = f ? t('log.finished') + ' ' + vndbDateText(f)
+      : s ? t('log.started') + ' ' + vndbDateText(s)
+      : t('log.title');
+    el.innerHTML = icon('clock') + esc(label);
+    el.classList.toggle('is-on', !!(s || f));
   }
 
   function openMyLengthSheet(vn) {
@@ -2210,11 +2402,14 @@
     });
     const groupsAll = Array.from(groups.keys()).sort();
     const groupsShown = groupsAll.slice(0, 26);
-    const traitHtml = groupsShown.map(g =>
-      '<div class="trait-group"><h4>' + esc(g) + '</h4><div class="tags">' +
-      groups.get(g).map(t => '<button class="tag' + (t.sexual ? ' ero' : '') + '" data-tag="' + esc(t.id) + '">' +
+    const groupIdOf = (name) => { const hit = traits.find(x => (x.group_name || '') === name); return hit ? hit.group_id : ''; };
+    const traitHtml = groupsShown.map(g => {
+      const gid = groupIdOf(g);
+      return '<div class="trait-group"><h4' + (gid ? ' class="clickable" data-trait="' + esc(gid) + '"' : '') + '>' + esc(g) + '</h4><div class="tags">' +
+      groups.get(g).map(t => '<button class="tag' + (t.sexual ? ' ero' : '') + '" data-trait="' + esc(t.id) + '">' +
         esc(t.name) + (t.spoiler ? '<b>' + esc(t('char.spoiler')) + '</b>' : '') + '</button>').join('') +
-      '</div></div>').join('');
+      '</div></div>';
+    }).join('');
 
     const vns = (c.vns || []).slice().sort((a, b) => String(b.released || '').localeCompare(String(a.released || '')));
     const vnHtml = vns.length ? '<div class="tag-block"><h4>' + esc(t('char.vns', { n: vns.length })) + '</h4><div class="rel-grid">' +
@@ -2270,6 +2465,247 @@
       }
     });
   }
+
+
+  /* ---------------- 开发商页 ---------------- */
+  const PRO_FIELDS = 'id,name,original,aliases,lang,type,description,extlinks{url,label,name}';
+  const proState = { id: '', pro: null, items: [], page: 1, more: true, loading: false };
+  const PRO_TYPE_KEYS = { co: 'pro.type.co', ng: 'pro.type.ng', oth: 'pro.type.oth' };
+  const proTypeLabel = (k) => (k && PRO_TYPE_KEYS[k]) ? t(PRO_TYPE_KEYS[k]) : (k || t('pro.type.oth'));
+
+  async function renderProducer(proId) {
+    const runId = ++navSeq;
+    appEl.classList.add('is-detail');
+    screen.innerHTML = '<div style="padding:16px"><div class="sk" style="height:90px;border-radius:24px"></div></div>' +
+      skeletonGrid(6);
+    try {
+      const data = await apiCached('/producer', {
+        filters: ['id', '=', proId], results: 1, fields: PRO_FIELDS,
+      }, { ttl: TTL.long });
+      if (runId !== navSeq) return;
+      const pro = (data.results || [])[0];
+      if (!pro) { screen.innerHTML = errorCard(new Error(t('pro.not_found'))); return; }
+      proState.id = proId;
+      proState.pro = pro;
+      proState.items = [];
+      proState.page = 1;
+      proState.more = true;
+      paintProducer();
+      await loadProducerItems(runId);
+    } catch (err) {
+      if (runId !== navSeq) return;
+      screen.innerHTML = errorCard(err);
+    }
+  }
+
+  function paintProducer() {
+    const pro = proState.pro;
+    const links = (pro.extlinks || []).slice(0, 6).map(l =>
+      '<a class="pill" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + icon('link') + esc(l.label || l.name || '') + '</a>').join('');
+    screen.innerHTML = '<div class="tag-page">' +
+      '<div class="tag-hero"><div class="d-top" style="padding-top:14px">' +
+        '<button class="icon-btn" data-act="back">' + icon('arrowL') + '</button>' +
+        '<button class="icon-btn" data-act="open-pro-vndb">' + icon('link') + '</button></div>' +
+        '<h1 class="tag-title">' + esc(pro.name) + '</h1>' +
+        (pro.original ? '<div class="d-alt">' + esc(pro.original) + '</div>' : '') +
+        '<div class="d-pills" style="margin-top:8px">' +
+          '<span class="pill hi">' + esc(proTypeLabel(pro.type)) + '</span>' +
+          (pro.lang ? '<span class="pill ghost">' + esc(langName(pro.lang)) + '</span>' : '') +
+        '</div>' +
+        (pro.description ? '<div class="tag-desc clamped" id="pdesc" style="margin-top:12px">' + formatDesc(pro.description) + '</div>' +
+          '<button class="more-btn" data-act="more-pdesc">' + esc(t('common.expand')) + '</button>' : '') +
+        ((pro.aliases || []).length ? '<div style="margin-top:10px;font-size:11.5px;color:var(--ink-3)">' + esc(t('pro.aliases')) + esc(pro.aliases.slice(0, 6).join(' / ')) + '</div>' : '') +
+        (links ? '<div class="tag-block" style="margin-top:14px"><h4>' + esc(t('pro.links')) + '</h4><div class="tags">' + links + '</div></div>' : '') +
+      '</div>' +
+      '<div class="section-head" style="padding-top:10px"><div class="section-title"><span class="dot"></span>' + esc(t('pro.sort_by_rating')) + '</div></div>' +
+      '<div class="grid" id="proGrid">' + proState.items.map(v => cardHtml(v)).join('') + '</div>' +
+      '<div class="loader" id="proLoader" hidden><span class="spin"></span>' + esc(t('common.loading')) + '</div>' +
+      '<div id="proSentinel" style="height:1px"></div>' +
+      '</div>';
+
+    $('.tag-page').addEventListener('click', (e) => {
+      const act = e.target.closest('[data-act]');
+      if (!act) return;
+      if (act.dataset.act === 'back') back();
+      if (act.dataset.act === 'open-pro-vndb') openExternal('https://vndb.org/' + proState.pro.id);
+      if (act.dataset.act === 'more-pdesc') {
+        const d = $('#pdesc');
+        const clamped = d.classList.toggle('clamped');
+        act.textContent = clamped ? t('common.expand') : t('common.collapse');
+      }
+    });
+    syncLoadedImages();
+  }
+
+  /* 注意：vn 的 developer 过滤器必须写成 ['developer','=',['id','=','p8']] 嵌套形式 */
+  function producerVnBody(page) {
+    return {
+      filters: ['developer', '=', ['id', '=', proState.id]],
+      sort: 'rating', reverse: true, results: 24, page: page, fields: CARD_FIELDS,
+    };
+  }
+
+  async function loadProducerItems(runId) {
+    try {
+      const data = await vnList(producerVnBody(1));
+      if (runId !== navSeq) return;
+      proState.items = data.results || [];
+      proState.more = !!data.more;
+      const grid = $('#proGrid');
+      if (grid) grid.innerHTML = proState.items.length
+        ? proState.items.map(v => cardHtml(v)).join('')
+        : '<div class="empty" style="grid-column:1/-1"><h3>' + esc(t('common.none_desc')) + '</h3></div>';
+      if (proState.more) observeSentinel(() => loadProducerMore(), '#proSentinel');
+      syncLoadedImages();
+    } catch (e) {
+      const grid = $('#proGrid');
+      if (grid) grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>' + esc(t('common.failed')) + '</h3><p>' + esc(e.message) + '</p></div>';
+    }
+  }
+
+  async function loadProducerMore() {
+    if (proState.loading || !proState.more) return;
+    proState.loading = true;
+    proState.page++;
+    try {
+      const data = await vnList(producerVnBody(proState.page));
+      proState.more = !!data.more;
+      proState.items = proState.items.concat(data.results || []);
+      const grid = $('#proGrid');
+      if (grid) grid.insertAdjacentHTML('beforeend', (data.results || []).map(v => cardHtml(v)).join(''));
+      syncLoadedImages();
+    } catch (e) {
+      proState.page--;
+    } finally {
+      proState.loading = false;
+    }
+  }
+
+  /* ---------------- 属性（性征）页 ---------------- */
+  const TRAIT_FIELDS = 'id,name,aliases,description,group_id,group_name,applicable,sexual,char_count';
+  const traitState = { id: '', trait: null, items: [], page: 1, more: true, loading: false };
+
+  async function renderTrait(traitId) {
+    const runId = ++navSeq;
+    appEl.classList.add('is-detail');
+    screen.innerHTML = '<div style="padding:16px"><div class="sk" style="height:90px;border-radius:24px"></div></div>' +
+      '<div class="char-grid" id="traitGrid"></div>';
+    try {
+      const data = await apiCached('/trait', {
+        filters: ['id', '=', traitId], results: 1, fields: TRAIT_FIELDS,
+      }, { ttl: TTL.long });
+      if (runId !== navSeq) return;
+      const tr = (data.results || [])[0];
+      if (!tr) { screen.innerHTML = errorCard(new Error(t('trait.not_found'))); return; }
+      traitState.id = traitId;
+      traitState.trait = tr;
+      traitState.items = [];
+      traitState.page = 1;
+      traitState.more = true;
+      paintTrait();
+      await loadTraitItems(runId);
+    } catch (err) {
+      if (runId !== navSeq) return;
+      screen.innerHTML = errorCard(err);
+    }
+  }
+
+  function paintTrait() {
+    const tr = traitState.trait;
+    const group = tr.group_name ? '<button class="pill ghost" data-trait="' + esc(tr.group_id) + '">' +
+      esc(tr.group_name) + '</button>' : '';
+    screen.innerHTML = '<div class="tag-page">' +
+      '<div class="tag-hero"><div class="d-top" style="padding-top:14px">' +
+        '<button class="icon-btn" data-act="back">' + icon('arrowL') + '</button>' +
+        '<button class="icon-btn" data-act="open-trait-vndb">' + icon('link') + '</button></div>' +
+        '<h1 class="tag-title">' + esc(tr.name) + '</h1>' +
+        '<div class="d-pills" style="margin-top:8px">' +
+          group +
+          (tr.sexual ? '<span class="pill hi">' + esc(t('trait.sexual')) + '</span>' : '') +
+          '<span class="pill ghost">' + esc(t('trait.n_chars', { n: tr.char_count || 0 })) + '</span>' +
+        '</div>' +
+        (tr.description ? '<div class="tag-desc clamped" id="trdesc" style="margin-top:12px">' + formatDesc(tr.description) + '</div>' +
+          '<button class="more-btn" data-act="more-trdesc">' + esc(t('common.expand')) + '</button>' : '') +
+        ((tr.aliases || []).length ? '<div style="margin-top:10px;font-size:11.5px;color:var(--ink-3)">' + esc(t('trait.aliases')) + esc(tr.aliases.slice(0, 6).join(' / ')) + '</div>' : '') +
+      '</div>' +
+      '<div class="section-head" style="padding-top:10px"><div class="section-title"><span class="dot"></span>' +
+        esc(t('trait.chars', { n: tr.char_count || 0 })) + '</div></div>' +
+      '<div class="char-grid" id="traitGrid"></div>' +
+      '<div class="loader" id="traitLoader" hidden><span class="spin"></span>' + esc(t('common.loading')) + '</div>' +
+      '<div id="traitSentinel" style="height:1px"></div>' +
+      '</div>';
+
+    $('.tag-page').addEventListener('click', (e) => {
+      const act = e.target.closest('[data-act]');
+      if (!act) return;
+      if (act.dataset.act === 'back') back();
+      if (act.dataset.act === 'open-trait-vndb') openExternal('https://vndb.org/' + traitState.trait.id);
+      if (act.dataset.act === 'more-trdesc') {
+        const d = $('#trdesc');
+        const clamped = d.classList.toggle('clamped');
+        act.textContent = clamped ? t('common.expand') : t('common.collapse');
+      }
+    });
+    syncLoadedImages();
+  }
+
+  function traitCharBody(page) {
+    return {
+      filters: ['trait', '=', traitState.id],
+      sort: 'name', reverse: false, results: 36, page: page,
+      fields: 'id,name,image{url,sexual},vns{id,title,role}',
+    };
+  }
+
+  function charTile(c) {
+    const img = c.image && c.image.url ? c.image.url : '';
+    const nsfw = isNsfw(c.image) ? ' nsfw' : '';
+    const role = (c.vns || []).map(v => v.role).find(Boolean);
+    return '<div class="char-tile" data-char="' + esc(c.id) + '">' +
+      '<div class="char-tile-img' + nsfw + '" data-cover>' +
+        (img ? '<img src="' + esc(img) + '" loading="eager" alt="">' : esc((c.name || '?').slice(0, 1))) +
+      '</div>' +
+      '<div class="char-tile-name">' + esc(c.name) + '</div>' +
+      (role ? '<div class="char-tile-sub">' + esc(roleLabel(role)) + '</div>' : '') +
+      '</div>';
+  }
+
+  async function loadTraitItems(runId) {
+    try {
+      const data = await apiCached('/character', traitCharBody(1), { ttl: TTL.list });
+      if (runId !== navSeq) return;
+      traitState.items = data.results || [];
+      traitState.more = !!data.more;
+      const grid = $('#traitGrid');
+      if (grid) grid.innerHTML = traitState.items.length
+        ? traitState.items.map(charTile).join('')
+        : '<div class="empty" style="grid-column:1/-1"><h3>' + esc(t('common.no_items')) + '</h3></div>';
+      if (traitState.more) observeSentinel(() => loadTraitMore(), '#traitSentinel');
+      syncLoadedImages();
+    } catch (e) {
+      const grid = $('#traitGrid');
+      if (grid) grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>' + esc(t('common.failed')) + '</h3><p>' + esc(e.message) + '</p></div>';
+    }
+  }
+
+  async function loadTraitMore() {
+    if (traitState.loading || !traitState.more) return;
+    traitState.loading = true;
+    traitState.page++;
+    try {
+      const data = await apiCached('/character', traitCharBody(traitState.page), { ttl: TTL.list });
+      traitState.more = !!data.more;
+      traitState.items = traitState.items.concat(data.results || []);
+      const grid = $('#traitGrid');
+      if (grid) grid.insertAdjacentHTML('beforeend', (data.results || []).map(charTile).join(''));
+      syncLoadedImages();
+    } catch (e) {
+      traitState.page--;
+    } finally {
+      traitState.loading = false;
+    }
+  }
+
 
   /* ---------------- 标签页 ---------------- */
   const tagState = { id: '', tag: null, items: [], page: 1, more: true, loading: false };
@@ -2480,7 +2916,7 @@
       page: libState.page,
       sort: libState.sort,
       reverse: libState.reverse,
-      fields: 'id,vote,labels{id,label},vn{' + CARD_FIELDS + '}',
+      fields: 'id,vote,started,finished,labels{id,label},vn{' + CARD_FIELDS + '}',
     };
     if (libState.label) body.filters = ['label', '=', libState.label];
     try {
@@ -2509,6 +2945,8 @@
       const stName = st ? esc(t(LIST_STATUS[st].label)) : '';
       const vote = it.vote ? (it.vote / 10).toFixed(1) : '';
       const land = isLand(v.image);
+      /* 通关日期优先于开始日期，只显示一个，避免卡片太挤 */
+      const dateTxt = it.finished ? vndbDateText(it.finished) : (it.started ? vndbDateText(it.started) : '');
       return '<article class="card" data-vn="' + esc(it.id) + '">' +
         '<div class="cover' + (land ? ' land' : '') + '" data-cover>' +
           '<div class="sk ph"></div>' +
@@ -2517,7 +2955,9 @@
           (st ? '<span class="status-dot ' + stCls + '">' + stName + '</span>' : '') +
           (vote ? '<span class="vote-badge">' + vote + '</span>' : '') +
         '</div>' +
-        '<h3 class="card-title">' + esc(titleOf(v)) + '</h3></article>';
+        '<h3 class="card-title">' + esc(titleOf(v)) + '</h3>' +
+        (dateTxt ? '<div class="card-sub">' + esc(dateTxt) + '</div>' : '') +
+        '</article>';
     }).join('');
   }
 
@@ -2587,7 +3027,7 @@
       const body = {
         user: state.user.id, results: 30, page: libState.page,
         sort: libState.sort, reverse: libState.reverse,
-        fields: 'id,vote,labels{id,label},vn{' + CARD_FIELDS + '}',
+        fields: 'id,vote,started,finished,labels{id,label},vn{' + CARD_FIELDS + '}',
       };
       if (libState.label) body.filters = ['label', '=', libState.label];
       const data = await apiCached('/ulist', body, { token: state.token, ttl: TTL.ulist });
@@ -2788,9 +3228,9 @@
   let prevHash = null;
   let io = null;
 
-  function observeSentinel(cb) {
+  function observeSentinel(cb, selector) {
     if (io) io.disconnect();
-    const target = document.getElementById('sentinel');
+    const target = selector ? document.querySelector(selector) : document.getElementById('sentinel');
     if (!target) return;
     io = new IntersectionObserver((entries) => {
       if (entries.some(e => e.isIntersecting)) cb();
@@ -2866,6 +3306,8 @@
     else if (name === 'vn') await renderDetail(param);
     else if (name === 'character') await renderCharacter(param);
     else if (name === 'tag') await renderTag(param);
+    else if (name === 'producer') await renderProducer(param);
+    else if (name === 'trait') await renderTrait(param);
     else { location.hash = '#/home'; return; }
 
     // 恢复滚动位置（在内容渲染后）
@@ -2913,12 +3355,18 @@
     const tagEl = e.target.closest('[data-tag]');
     if (tagEl) { go('tag/' + tagEl.dataset.tag); return; }
 
+    const proEl = e.target.closest('[data-pro]');
+    if (proEl) { go('producer/' + proEl.dataset.pro); return; }
+
+    const traitEl = e.target.closest('[data-trait]');
+    if (traitEl) { go('trait/' + traitEl.dataset.trait); return; }
+
     const vnEl = e.target.closest('[data-vn]');
     if (vnEl) { go('vn/' + vnEl.dataset.vn); return; }
   });
 
   /* ---------------- init ---------------- */
-  const BUILD_TAG = 'Shiori v0.1 · b124';
+  const BUILD_TAG = 'Shiori v0.1 · b125';
   applyI18n();
   applyTheme();
   if (window.matchMedia) {

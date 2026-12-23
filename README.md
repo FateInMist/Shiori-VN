@@ -4,7 +4,7 @@
 
 Shiori（日语「栞」，书签）是一个基于 **VNDB（Visual Novel Database）** 的 Android 应用,配色取自 VNDB 官方默认主题（深蓝 `#051523` / `#0d2741`）。
 
-![status](https://img.shields.io/badge/version-0.1.23-blue)
+![status](https://img.shields.io/badge/version-0.1.24-blue)
 ![platform](https://img.shields.io/badge/platform-Android%207.0%2B-green)
 
 
