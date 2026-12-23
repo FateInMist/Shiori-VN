@@ -1,5 +1,5 @@
 /* 静态资源 + 封面图离线缓存 */
-const VERSION = 'vn-shell-v3';
+const VERSION = 'vn-shell-v4';
 const SHELL = ['./', './index.html', './assets/style.css', './assets/app.js'];
 
 self.addEventListener('install', (event) => {

@@ -74,50 +74,100 @@
   ].join(',');
 
   const PLATFORMS = {
-    win: 'Windows', lin: 'Linux', mac: 'Mac', web: '网页', and: 'Android', ios: 'iOS',
+    win: 'Windows', lin: 'Linux', mac: 'Mac', web: 'Web', and: 'Android', ios: 'iOS',
     swi: 'Switch', sw2: 'Switch 2', ps1: 'PS1', ps2: 'PS2', ps3: 'PS3', ps4: 'PS4', ps5: 'PS5',
     psv: 'PS Vita', psp: 'PSP', xbo: 'Xbox One', xb3: 'Xbox 360', xb1: 'Xbox', xxs: 'Xbox X/S',
     nds: 'NDS', n3d: '3DS', wii: 'Wii', wiu: 'Wii U', gba: 'GBA', gbc: 'GBC',
     drc: 'Dreamcast', sat: 'Saturn', smd: 'Mega Drive', scd: 'Mega-CD', pce: 'PC Engine',
     dos: 'DOS', x68: 'X68000', p98: 'PC-98', p88: 'PC-88', fmt: 'FM Towns', fm7: 'FM-7', fm8: 'FM-8',
-    msx: 'MSX', pcf: 'PC-FX', tdo: '3DO', bdp: 'BD Player', dvd: 'DVD Player', mob: '手机',
-    oth: '其他', vnd: 'VNDS', x1s: 'Sharp X1', nes: 'Famicom', sfc: 'SFC', gdr: 'GD-ROM',
+    msx: 'MSX', pcf: 'PC-FX', tdo: '3DO', bdp: 'BD Player', dvd: 'DVD Player', mob: 'Mobile',
+    oth: 'Other', vnd: 'VNDS', x1s: 'Sharp X1', nes: 'Famicom', sfc: 'SFC', gdr: 'GD-ROM',
   };
   const LANGS = {
+    ja: 'Japanese', en: 'English', zh: 'Chinese', 'zh-Hans': 'Simplified Chinese', 'zh-Hant': 'Traditional Chinese', ko: 'Korean',
+    ru: 'Russian', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', pt: 'Portuguese',
+    'pt-br': 'Portuguese (Brazil)', pl: 'Polish', tr: 'Turkish', vi: 'Vietnamese', th: 'Thai',
+    id: 'Indonesian', nl: 'Dutch', sv: 'Swedish', no: 'Norwegian', da: 'Danish', fi: 'Finnish',
+    hu: 'Hungarian', cs: 'Czech', uk: 'Ukrainian', ar: 'Arabic', he: 'Hebrew', hi: 'Hindi',
+  };
+  const LANGS_ZH = {
     ja: '日语', en: '英语', zh: '中文', 'zh-Hans': '简体中文', 'zh-Hant': '繁体中文', ko: '韩语',
     ru: '俄语', fr: '法语', de: '德语', es: '西班牙语', it: '意大利语', pt: '葡萄牙语',
-    'pt-br': '葡萄牙语（巴西）', pl: '波兰语', tr: '土耳其语', vi: '越南语', th: '泰语',
+    'pt-br': '巴西葡萄牙语', pl: '波兰语', tr: '土耳其语', vi: '越南语', th: '泰语',
     id: '印尼语', nl: '荷兰语', sv: '瑞典语', no: '挪威语', da: '丹麦语', fi: '芬兰语',
     hu: '匈牙利语', cs: '捷克语', uk: '乌克兰语', ar: '阿拉伯语', he: '希伯来语', hi: '印地语',
   };
+  function langName(code) {
+    const table = curLang() === 'en' ? LANGS : LANGS_ZH;
+    return table[code] || LANGS[code] || code || '';
+  }
   const ROLES = {
-    scenario: '剧本', director: '导演', chardesign: '角色设计', art: '美术', music: '音乐',
-    songs: '演唱', translator: '翻译', editor: '编辑', qa: '测试', staff: '其他',
+    scenario: 'Scenario', director: 'Director', chardesign: 'Character design', art: 'Art', music: 'Music',
+    songs: 'Vocals', translator: 'Translation', editor: 'Editing', qa: 'QA', staff: 'Other',
   };
+  const ROLES_ZH = {
+    scenario: '剧本', director: '监督', chardesign: '角色设计', art: '美术', music: '音乐',
+    songs: '演唱', translator: '翻译', editor: '剪辑', qa: '测试', staff: '其他',
+  };
+  function roleName(code) {
+    const table = curLang() === 'en' ? ROLES : ROLES_ZH;
+    return table[code] || ROLES[code] || code || '';
+  }
   const ROLE_ORDER = ['director', 'scenario', 'chardesign', 'art', 'music', 'songs', 'translator', 'editor', 'qa', 'staff'];
   const RELATIONS = {
-    seq: '续作', preq: '前作', pre: '前作', alt: '另版', fan: 'FD', ser: '同系列', side: '番外',
-    par: '母作', char: '同角色', set: '同设定', tech: '同引擎', im: '印象', mem: '同世界观',
+    seq: 'Sequel', preq: 'Prequel', pre: 'Prequel', alt: 'Alternative', fan: 'Fandisc', ser: 'Same series', side: 'Side story',
+    par: 'Parent story', char: 'Same character', set: 'Same setting', tech: 'Same engine', im: 'Fictional', mem: 'Same universe',
   };
+  const PLATFORMS_ZH = {
+    win: 'Windows', lin: 'Linux', mac: 'Mac', web: '网页', and: 'Android', ios: 'iOS',
+    swi: 'Switch', sw2: 'Switch 2', drc: 'Dreamcast', sat: 'Saturn', smd: 'Mega Drive', scd: 'Mega-CD', pce: 'PC Engine',
+    dos: 'DOS', x68: 'X68000', p98: 'PC-98', p88: 'PC-88', fmt: 'FM Towns', fm7: 'FM-7', fm8: 'FM-8',
+    msx: 'MSX', pcf: 'PC-FX', tdo: '3DO', bdp: '蓝光播放器', dvd: 'DVD 播放器', mob: '手机',
+    oth: '其他', vnd: 'VNDS', x1s: 'Sharp X1', nes: '红白机', sfc: 'SFC', gdr: 'GD-ROM',
+  };
+  function platformName(code) {
+    const table = curLang() === 'en' ? PLATFORMS : PLATFORMS_ZH;
+    return table[code] || PLATFORMS[code] || code || '';
+  }
+  const RELATIONS_ZH = {
+    seq: '续作', preq: '前作', pre: '前作', alt: '另一个版本', fan: 'Fan disc', ser: '同一系列', side: '外传',
+    par: '正传', char: '同一角色', set: '同一设定', tech: '同一引擎', im: '虚构', mem: '同一世界观',
+  };
+  function relName(code) {
+    const table = curLang() === 'en' ? RELATIONS : RELATIONS_ZH;
+    return table[code] || RELATIONS[code] || code || '';
+  }
   const LIST_STATUS = {
-    1: { label: '在玩', cls: 'st-1' },
-    2: { label: '已完成', cls: 'st-2' },
-    3: { label: '搁置', cls: 'st-3' },
-    4: { label: '弃坑', cls: 'st-4' },
-    5: { label: '想玩', cls: 'st-5' },
-    6: { label: '黑名单', cls: 'st-4' },
+    1: { label: 'lib.stat_playing', cls: 'st-1' },
+    2: { label: 'lib.stat_finished', cls: 'st-2' },
+    3: { label: 'lib.paused', cls: 'st-3' },
+    4: { label: 'lib.dropped', cls: 'st-4' },
+    5: { label: 'lib.stat_planned', cls: 'st-5' },
+    6: { label: 'lib.blacklist', cls: 'st-4' },
   };
-  const LENGTH_LABEL = { 1: '很短', 2: '短', 3: '中等', 4: '长', 5: '很长' };
-  const DEVSTATUS = { 0: '已发售', 1: '开发中', 2: '已取消' };
+  /* 状态名会随语言变化，统一走 listStatusName() */
+  function listStatusName(id) {
+    const it = LIST_STATUS[id];
+    return it ? t(it.label) : '';
+  }
+  const LENGTH_KEYS = { 1: 'lvl.1', 2: 'lvl.2', 3: 'lvl.3', 4: 'lvl.4', 5: 'lvl.5' };
+  const LENGTH_LABEL = { 1: '', 2: '', 3: '', 4: '', 5: '' };  /* 兼容旧引用，实际用 lengthLabel() */
+  function lengthLabel(n) { const k = LENGTH_KEYS[n]; return k ? t(k) : ''; }
+  const DEVSTATUS = { 0: 'dev.0', 1: 'dev.1', 2: 'dev.2' };
 
-  const TITLE_LANG = {
-    auto: 'VNDB 默认（罗马字）',
-    ja: '日语原名',
-    en: '英语',
-    'zh-Hans': '简体中文',
-    'zh-Hant': '繁体中文',
+  const TITLE_LANG_KEYS = {
+    auto: 'title.auto', ja: 'title.ja', en: 'title.en', 'zh-Hans': 'title.zhHans', 'zh-Hant': 'title.zhHant',
   };
-  const TITLE_ROWS = [['ja', '日'], ['en', 'EN'], ['zh-Hans', '简中'], ['zh-Hant', '繁中']];
+  function titleLangName(code) { const k = TITLE_LANG_KEYS[code]; return k ? t(k) : (code || ''); }
+  const TITLE_LANG = TITLE_LANG_KEYS;  /* 兼容：旧代码按 key 取到的是 i18n key */
+  const TITLE_ROWS = [['ja', 'ja'], ['en', 'en'], ['zh-Hans', 'zhs'], ['zh-Hant', 'zht']];
+  function titleRowLabel(code) {
+    if (code === 'ja') return t('title.row_ja');
+    if (code === 'zhs') return t('title.row_zhs');
+    if (code === 'zht') return t('title.row_zht');
+    return 'EN';
+  }
+  const TITLE_ROWS_CODES = [['ja', 'ja'], ['en', 'en'], ['zh-Hans', 'zhs'], ['zh-Hant', 'zht']];
 
   function titleOf(vn) {
     if (!vn) return '';
@@ -135,38 +185,320 @@
   function titleRows(vn, mainText) {
     const rows = [];
     const seen = new Set([mainText]);
-    TITLE_ROWS.forEach(([code, label]) => {
-      const t = (vn.titles || []).find(x => x.lang === code);
-      const text = t && (t.title || t.latin);
+    TITLE_ROWS.forEach(([code]) => {
+      const hit = (vn.titles || []).find(x => x.lang === code);
+      const text = hit && (hit.title || hit.latin);
       if (!text || seen.has(text)) return;
       seen.add(text);
-      rows.push([label, text]);
+      rows.push([titleRowLabel(code), text]);
     });
-    if (!rows.length && vn.alttitle && !seen.has(vn.alttitle)) rows.push(['日', vn.alttitle]);
+    if (!rows.length && vn.alttitle && !seen.has(vn.alttitle)) rows.push([titleRowLabel('ja'), vn.alttitle]);
     return rows;
   }
 
+  /* label 存 i18n key，渲染时走 t() */
   const HOME_CHIPS = [
-    { id: 'top', label: '高分', filters: [['rating', '>=', 76], ['votecount', '>=', 300]], sort: 'rating' },
-    { id: 'new', label: '新作', filters: [['released', '>=', monthsAgo(20)]], sort: 'released' },
-    { id: 'pop', label: '人气', filters: [], sort: 'votecount' },
-    { id: 'romance', label: '恋爱', filters: [['tag', '=', 'g96']], sort: 'rating' },
-    { id: 'fantasy', label: '奇幻', filters: [['tag', '=', 'g2']], sort: 'rating' },
-    { id: 'mystery', label: '悬疑', filters: [['tag', '=', 'g19']], sort: 'rating' },
-    { id: 'scifi', label: '科幻', filters: [['tag', '=', 'g105']], sort: 'rating' },
-    { id: 'slice', label: '日常', filters: [['tag', '=', 'g454']], sort: 'rating' },
-    { id: 'school', label: '校园', filters: [['tag', '=', 'g47']], sort: 'rating' },
-    { id: 'nakige', label: '泣系', filters: [['tag', '=', 'g596']], sort: 'rating' },
+    { id: 'top', label: 'chip.top', filters: [['rating', '>=', 76], ['votecount', '>=', 300]], sort: 'rating' },
+    { id: 'new', label: 'chip.new', filters: [['released', '>=', monthsAgo(20)]], sort: 'released' },
+    { id: 'pop', label: 'chip.pop', filters: [], sort: 'votecount' },
+    { id: 'romance', label: 'chip.romance', filters: [['tag', '=', 'g96']], sort: 'rating' },
+    { id: 'fantasy', label: 'chip.fantasy', filters: [['tag', '=', 'g2']], sort: 'rating' },
+    { id: 'mystery', label: 'chip.mystery', filters: [['tag', '=', 'g19']], sort: 'rating' },
+    { id: 'scifi', label: 'chip.scifi', filters: [['tag', '=', 'g105']], sort: 'rating' },
+    { id: 'slice', label: 'chip.slice', filters: [['tag', '=', 'g454']], sort: 'rating' },
+    { id: 'school', label: 'chip.school', filters: [['tag', '=', 'g47']], sort: 'rating' },
+    { id: 'nakige', label: 'chip.nakige', filters: [['tag', '=', 'g596']], sort: 'rating' },
   ];
 
-  const HOT_TAGS = [
-    ['恋爱', 'g96'], ['奇幻', 'g2'], ['悬疑', 'g19'], ['科幻', 'g105'], ['喜剧', 'g104'],
-    ['剧情', 'g147'], ['恐怖', 'g7'], ['日常', 'g454'], ['校园', 'g47'], ['泣系', 'g596'],
-    ['乙女', 'g542'], ['动作', 'g12'],
+  const HOT_TAGS = [  /* [i18n key, tag id] */
+    ['tag.romance', 'g96'], ['tag.fantasy', 'g2'], ['tag.mystery', 'g19'], ['tag.scifi', 'g105'], ['tag.comedy', 'g104'],
+    ['tag.drama', 'g147'], ['tag.horror', 'g7'], ['tag.slice', 'g454'], ['tag.school', 'g47'], ['tag.nakige', 'g596'],
+    ['tag.otome', 'g542'], ['tag.action', 'g12'],
   ];
 
   /* ---------------- state ---------------- */
-  const DEFAULT_SETTINGS = { theme: 'dark', accent: 'vndb', blurAdult: true, quality: 'high', titleLang: 'auto' };
+  /* ---------------- i18n ----------------
+     界面文案走 t()；带数字的句子用 {name} 占位。
+     UI locale 独立于「标题语言」设置，两者互不影响。
+     'system' 表示跟随系统语言。 */
+  const DEFAULT_SETTINGS = { theme: 'dark', accent: 'vndb', blurAdult: true, quality: 'high', titleLang: 'auto', locale: 'system' };
+
+  const DICT = {
+    zh: {
+      'nav.home': '推荐', 'nav.calendar': '发售', 'nav.library': '收藏', 'nav.me': '我的',
+      'app.title': 'Shiori · VNDB',
+      'common.loading': '加载中', 'common.more_failed': '加载更多失败', 'common.retry': '重试',
+      'common.cancel': '取消', 'common.save': '保存', 'common.clear': '清除', 'common.expand': '展开全部',
+      'common.collapse': '收起', 'common.unknown': '未知', 'common.tba': '待定', 'common.all': '全部',
+      'common.failed': '加载失败', 'common.none_desc': '暂无简介。', 'common.search_failed': '搜索失败',
+      'common.processing': '处理中…', 'common.saving': '保存中…', 'common.login_expired': '登录已失效，请重新连接',
+      'common.save_failed': '保存失败：{msg}', 'common.failed_detail': '失败：{msg}',
+      'home.title': '发现', 'home.search_ph': '搜索作品、标签、角色…', 'home.search': '搜索',
+      'home.quote': '每日台词', 'home.more': '+ 部', 'home.reviews': '评价', 'home.chip_rec': '推荐',
+      'chip.top': '高分', 'chip.new': '新作', 'chip.pop': '人气', 'chip.romance': '恋爱',
+      'chip.fantasy': '奇幻', 'chip.mystery': '悬疑', 'chip.scifi': '科幻', 'chip.slice': '日常',
+      'chip.school': '校园', 'chip.nakige': '泣系',
+      'tag.romance': '恋爱', 'tag.fantasy': '奇幻', 'tag.mystery': '悬疑', 'tag.scifi': '科幻',
+      'tag.comedy': '喜剧', 'tag.drama': '剧情', 'tag.horror': '恐怖', 'tag.slice': '日常',
+      'tag.school': '校园', 'tag.nakige': '泣系', 'tag.otome': '乙女', 'tag.action': '动作',
+      'cal.title': '发售日历', 'cal.sub': '按发售月份浏览视觉小说', 'cal.this_week': '本周',
+      'cal.empty_title': '这一周没有发售', 'cal.empty_body': '{ym} 没有已公布发售日的作品，可以翻到前后几周看看。',
+      'cal.week': '{a} 日 – {b} 日', 'cal.week_m': '{mon} {a} 日 – {b} 日', 'cal.n_items': '{n} 部',
+'wd.0': '周一', 'wd.1': '周二', 'wd.2': '周三', 'wd.3': '周四', 'wd.4': '周五', 'wd.5': '周六', 'wd.6': '周日',
+      'ym.year': '{y} 年', 'ym.year_m': '{y} 年 {m} 月', 'md.month': '{m} 月 {d} 日',
+      'len.hm': '{h} 小时 {m} 分', 'len.h': '{h} 小时', 'len.m': '{m} 分',
+      'search.title': '搜索', 'search.ph': '搜索作品、别名…', 'search.filters': '筛选',
+      'search.hot_tags': '热门标签', 'search.recent': '最近浏览', 'search.clear_recent': '清空',
+      'search.empty_title': '找一部想玩的',
+      'search.empty_body': '输入标题、别名或英文名；也可以用标签、平台、年份筛选。',
+      'search.none_title': '没有找到结果', 'search.none_body': '换个关键词，或者放宽筛选条件试试。',
+      'search.loaded': '已加载 <b>{n}</b> 部作品', 'search.more_hint': '，可继续下拉',
+      'filters.title': '筛选', 'filters.sub': '组合条件会同时生效',
+      'filters.sort': '排序', 'filters.platform': '平台', 'filters.year': '年份',
+      'filters.length': '时长', 'filters.rating': '评分下限', 'filters.tags': '标签',
+      'filters.no_tags': '还没有选择标签', 'filters.tag_ph': '搜索标签，例如 Romance',
+      'filters.reset': '重置', 'filters.apply': '查看结果',
+      'sort.relevance': '相关度', 'sort.rating': '评分最高', 'sort.released': '最新发售',
+      'sort.votecount': '评价最多', 'sort.title': '标题', 'sort.none': '不限',
+      'sort.added': '最近添加', 'sort.lastmod': '最近修改', 'sort.myvote': '我的评分',
+      'sort.vnrating': '作品评分', 'sort.reldate': '发售日',
+      'lib.sort_title': '排序', 'lib.sort_sub': '收藏列表的排列方式', 'lib.sort_btn': '排序：{name}',
+      'lib.stat_playing': '在玩', 'lib.stat_finished': '已完成', 'lib.stat_planned': '想玩', 'lib.stat_voted': '已评分',
+      'lib.paused': '搁置', 'lib.dropped': '弃坑', 'lib.blacklist': '黑名单',
+      'lib.status.1': '在玩', 'lib.status.2': '已完成', 'lib.status.3': '搁置', 'lib.status.4': '弃坑', 'lib.status.5': '想玩', 'lib.status.6': '黑名单',
+      'lib.sync_sub': '与你的 VNDB 列表同步',
+      'title.auto': 'VNDB 默认（罗马字）', 'title.ja': '日语原名', 'title.en': '英语',
+      'title.long_sub': '详情页主标题、列表用哪种语言', 'title.set': '标题语言：{name}',
+      'title.zhHans': '简体中文', 'title.zhHant': '繁体中文',
+      'title.row_ja': '日', 'title.row_zhs': '简中', 'title.row_zht': '繁中',
+      'login.title': '连接 VNDB 账号',
+      'login.desc': '粘贴你的 API Token，即可查看收藏、评分与游玩状态。<br>Token 只保存在本机浏览器。',
+      'login.btn': '连接', 'login.connecting': '连接中…', 'login.need_token': '请先填写 Token',
+      'login.ok': '已连接：{name}', 'login.invalid': 'Token 无效', 'login.failed': '连接失败：{msg}',
+      'login.token_invalid': 'Token 无效或已过期，请重新输入。',
+      'login.hint': '在 VNDB「我的资料 → Applications」里创建 Token<br><a href="https://vndb.org/u/tokens" target="_blank" rel="noopener noreferrer">打开 vndb.org/u/tokens</a>',
+      'lib.connected': '已连接 VNDB · {id}', 'lib.logout': '退出登录', 'lib.logged_out': '已退出登录',
+      'detail.not_found': '没有找到这个条目', 'detail.my_length': '我的时长 {v}', 'detail.log_length': '记录时长',
+      'detail.votes': '{n} 评价', 'detail.votes_n': '{n} 人评价', 'detail.add_list': '加入收藏', 'detail.rate': '评分',
+      'detail.open_vndb': '在 VNDB 打开',
+      'tab.about': '简介', 'tab.chars': '角色', 'tab.staff': '制作', 'tab.release': '发行',
+      'tab.shots': '截图', 'tab.rels': '相关',
+      'info.orig_title': '原名', 'info.released': '发售日', 'info.developer': '开发商',
+      'info.platform': '平台', 'info.languages': '语言', 'info.length': '时长', 'info.rating': '评分',
+      'info.people': '{n} 人', 'info.staff': '主要制作', 'info.aliases': '别名',
+      'tagblock.cont': '内容标签', 'tagblock.ero': '性内容标签', 'tagblock.tech': '技术标签',
+      'tagblock.links': '外部链接',
+      'chars.loading': '加载角色', 'chars.empty': '暂无角色资料', 'chars.limit': '仅展示前 60 位角色',
+      'staff.empty': '暂无制作人员', 'staff.more': '另有 {n} 位',
+      'shots.empty': '暂无截图', 'rels.empty': '没有关联作品',
+      'rel.loading': '加载发行版', 'rel.empty': '暂无发行信息',
+      'rel.mtl': '（机翻）', 'rel.official': '官方', 'rel.unofficial': '非官方', 'rel.patch': '补丁',
+      'rel.free': '免费', 'rel.uncensored': '无修正', 'rel.voiced': '语音', 'rel.allages': '全年龄',
+      'rel.langs': '语言：{v}', 'rel.media': '介质：{v}', 'rel.engine': '引擎：{v}',
+      'rel.dev': '开发：{v}', 'rel.pub': '发行：{v}',
+      'list.marked': '已标记为「{name}」', 'list.removed': '已移出收藏', 'list.scored': '已评分 {n} 分',
+      'list.saved': '保存', 'list.saving': '保存中…', 'list.processing': '处理中…', 'list.remove': '移出收藏',
+      'list.remove_failed': '失败：{msg}', 'list.save_failed': '保存失败：{msg}', 'list.expired': '登录已失效，请重新连接',
+      'needlogin.title': '需要先连接 VNDB 账号',
+      'needlogin.desc': '连接后可以同步收藏状态与评分，数据保存在你自己的账号里。',
+      'needlogin.only': '需要先连接 VNDB 账号', 'needlogin.go': '去登录',
+      'lib.in_list': '已收藏', 'sheet.status': '收藏状态', 'sheet.add_list': '加入收藏', 'sheet.label_status': '状态', 'sheet.remove': '移出收藏',
+      'sheet.length_title': '记录我的时长', 'sheet.hours': '小时', 'sheet.minutes': '分钟',
+      'sheet.hours_short': '{n} 小时',
+      'sheet.length_hint': '只保存在这台设备，不会同步到 VNDB（官方 API 不提供时长写入）。',
+      'sheet.rate_title': '给这部作品打分', 'sheet.rate_current': ' · 当前 {n} 分',
+      'length.cleared': '已清除时长记录', 'length.saved': '已记录 {v}', 'length.save_failed': '提交失败：{msg}',
+      'lvl.1': '很短', 'lvl.2': '短', 'lvl.3': '中等', 'lvl.4': '长', 'lvl.5': '很长',
+      'dev.0': '已发售', 'dev.1': '开发中', 'dev.2': '已取消',
+      'sex.f': '女', 'sex.m': '男', 'sex.b': '双性', 'sex.n': '未知',
+      'role.main': '主角', 'role.primary': '主要', 'role.side': '配角', 'role.appears': '客串',
+      'char.not_found': '没有找到这个角色', 'char.other_group': '其他',
+      'char.birthday': '生日', 'char.age': '年龄', 'char.height': '身高', 'char.weight': '体重',
+      'char.size': '三围', 'char.measure': '三围', 'char.cup': '罩杯', 'char.blood': '血型', 'char.spoiler': '剧透',
+      'char.month_suffix': ' 月', 'char.day_suffix': ' 日',
+      'char.vns': '出演作品 · {n}', 'char.n_vns': '{n} 部作品', 'char.n_traits': '{n} 个属性',
+      'char.traits': '属性 · {n}', 'char.traits_hidden': '还有 {n} 组属性未展示', 'char.aliases': '别名',
+      'tag.not_found': '没有找到这个标签', 'tag.sort_by_rating': '按评分排序',
+      'tag.n_vns': '{n} 部作品', 'tag.aliases': '别名：',
+      'cat.cont': '内容', 'cat.ero': '性内容', 'cat.tech': '技术', 'cat.tag': '标签',
+      'me.title': '我的', 'me.sub': '外观、内容与账号',
+      'set.language': '界面语言', 'set.language_desc': '切换后整个界面立即更新',
+      'set.lang.system': '跟随系统', 'set.lang.zh': '简体中文', 'set.lang.en': 'English',
+      'set.lang_sheet_title': '界面语言', 'set.lang_sheet_sub': '只影响界面文字，不改作品标题',
+      'set.lang_set': '界面语言：{name}',
+      'set.appearance': '外观', 'set.theme': '主题', 'set.theme_desc': '默认是 VNDB 的深蓝配色',
+      'set.theme.dark': '深蓝', 'set.theme.light': '浅色', 'set.theme.system': '跟随',
+      'set.title_lang': '标题语言', 'set.title_lang_desc': '详情与列表优先显示「{name}」',
+      'set.content': '内容', 'set.blur': '成人内容遮罩', 'set.blur_desc': '封面包含露骨内容时默认模糊，点击可显示',
+      'set.quality': '图片质量', 'set.quality_desc': '省流模式优先加载缩略图',
+      'set.quality.high': '高清', 'set.quality.low': '省流',
+      'set.account': '账号', 'set.not_logged_in': '未登录', 'set.connected': 'VNDB 账号已连接',
+      'set.login_desc': '登录后可同步收藏与评分', 'set.logout': '退出', 'set.login': '登录',
+      'set.data': '数据', 'set.cache': '离线缓存',
+      'set.cache_none': '暂无缓存，浏览后自动保存', 'set.cache_fmt': '{n} 条 · {kb} KB',
+      'set.clear_local': '清除本地数据', 'set.clear_local_desc': '浏览记录、搜索历史与设置',
+      'set.cache_cleared': '离线缓存已清除', 'set.data_cleared': '本地数据已清除',
+      'set.about': '关于', 'set.about_desc': '数据来自 VNDB Kana API · 原型仅演示界面与交互',
+      'set.val_theme': '',
+      'set.vndb_site': 'VNDB 官网', 'set.vndb_site_desc': '非官方应用，数据版权归 VNDB 及贡献者',
+      'title_lang_sheet_sub': '详情页主标题、章节列表用哪种语言', 'title_lang_set': '标题语言：{name}',
+    },
+    en: {
+      'nav.home': 'Discover', 'nav.calendar': 'Releases', 'nav.library': 'Library', 'nav.me': 'Me',
+      'app.title': 'Shiori · VNDB',
+      'common.loading': 'Loading', 'common.more_failed': 'Failed to load more', 'common.retry': 'Retry',
+      'common.cancel': 'Cancel', 'common.save': 'Save', 'common.clear': 'Clear', 'common.expand': 'Show all',
+      'common.collapse': 'Show less', 'common.unknown': 'Unknown', 'common.tba': 'TBA', 'common.all': 'All',
+      'common.failed': 'Failed to load', 'common.none_desc': 'No description yet.', 'common.search_failed': 'Search failed',
+      'common.processing': 'Working…', 'common.saving': 'Saving…', 'common.login_expired': 'Session expired, please sign in again',
+      'common.save_failed': 'Could not save: {msg}', 'common.failed_detail': 'Failed: {msg}',
+      'home.title': 'Discover', 'home.search_ph': 'Search titles, tags, characters…', 'home.search': 'Search',
+      'home.quote': 'Daily quote', 'home.more': '+ titles', 'home.reviews': 'ratings', 'home.chip_rec': 'picks',
+      'chip.top': 'Top rated', 'chip.new': 'New', 'chip.pop': 'Popular', 'chip.romance': 'Romance',
+      'chip.fantasy': 'Fantasy', 'chip.mystery': 'Mystery', 'chip.scifi': 'Sci-fi', 'chip.slice': 'Slice of life',
+      'chip.school': 'School', 'chip.nakige': 'Nakige',
+      'tag.romance': 'Romance', 'tag.fantasy': 'Fantasy', 'tag.mystery': 'Mystery', 'tag.scifi': 'Sci-fi',
+      'tag.comedy': 'Comedy', 'tag.drama': 'Drama', 'tag.horror': 'Horror', 'tag.slice': 'Slice of life',
+      'tag.school': 'School', 'tag.nakige': 'Nakige', 'tag.otome': 'Otome', 'tag.action': 'Action',
+      'cal.title': 'Release calendar', 'cal.sub': 'Browse visual novels by release month', 'cal.this_week': 'This week',
+      'cal.empty_title': 'Nothing this week',
+      'cal.empty_body': 'No announced releases in {ym}. Try the weeks before or after.',
+      'cal.week': '{a} – {b}', 'cal.week_m': '{mon} {a} – {b}', 'cal.n_items': '{n}',
+'wd.0': 'Mon', 'wd.1': 'Tue', 'wd.2': 'Wed', 'wd.3': 'Thu', 'wd.4': 'Fri', 'wd.5': 'Sat', 'wd.6': 'Sun',
+      'ym.year': '{y}', 'ym.year_m': '{mon} {y}', 'md.month': '{mon} {d}',
+      'len.hm': '{h}h {m}m', 'len.h': '{h}h', 'len.m': '{m}m',
+      'search.title': 'Search', 'search.ph': 'Search titles, aliases…', 'search.filters': 'Filters',
+      'search.hot_tags': 'Popular tags', 'search.recent': 'Recently viewed', 'search.clear_recent': 'Clear',
+      'search.empty_title': 'Find something to play',
+      'search.empty_body': 'Enter a title, alias or romanized name — or filter by tag, platform and year.',
+      'search.none_title': 'No results', 'search.none_body': 'Try another keyword or loosen the filters.',
+      'search.loaded': 'Loaded <b>{n}</b> titles', 'search.more_hint': ', scroll for more',
+      'filters.title': 'Filters', 'filters.sub': 'All selected conditions apply together',
+      'filters.sort': 'Sort', 'filters.platform': 'Platform', 'filters.year': 'Year',
+      'filters.length': 'Length', 'filters.rating': 'Min rating', 'filters.tags': 'Tags',
+      'filters.no_tags': 'No tags selected', 'filters.tag_ph': 'Search tags, e.g. Romance',
+      'filters.reset': 'Reset', 'filters.apply': 'Show results',
+      'sort.relevance': 'Relevance', 'sort.rating': 'Highest rated', 'sort.released': 'Newest release',
+      'sort.votecount': 'Most rated', 'sort.title': 'Title', 'sort.none': 'Any',
+      'sort.added': 'Recently added', 'sort.lastmod': 'Recently updated', 'sort.myvote': 'My rating',
+      'sort.vnrating': 'VN rating', 'sort.reldate': 'Release date',
+      'lib.sort_title': 'Sort', 'lib.sort_sub': 'How your library is ordered', 'lib.sort_btn': 'Sort: {name}',
+      'lib.stat_playing': 'Playing', 'lib.stat_finished': 'Finished', 'lib.stat_planned': 'Planned', 'lib.stat_voted': 'Rated',
+      'lib.paused': 'Stalled', 'lib.dropped': 'Dropped', 'lib.blacklist': 'Blacklisted',
+      'lib.status.1': 'Playing', 'lib.status.2': 'Finished', 'lib.status.3': 'Stalled', 'lib.status.4': 'Dropped', 'lib.status.5': 'Planned', 'lib.status.6': 'Blacklisted',
+      'lib.sync_sub': 'Synced with your VNDB list',
+      'title.auto': 'VNDB default (romaji)', 'title.ja': 'Japanese title', 'title.en': 'English',
+      'title.long_sub': 'Language used for main titles and lists', 'title.set': 'Title language: {name}',
+      'title.zhHans': 'Simplified Chinese', 'title.zhHant': 'Traditional Chinese',
+      'title.row_ja': 'JP', 'title.row_zhs': 'HANS', 'title.row_zht': 'HANT',
+      'login.title': 'Connect your VNDB account',
+      'login.desc': 'Paste your API token to see your list, ratings and play status.<br>The token is stored only in this browser.',
+      'login.btn': 'Connect', 'login.connecting': 'Connecting…', 'login.need_token': 'Enter a token first',
+      'login.ok': 'Connected: {name}', 'login.invalid': 'Invalid token', 'login.failed': 'Connection failed: {msg}',
+      'login.token_invalid': 'Token is invalid or expired, please enter it again.',
+      'login.hint': 'Create a token under VNDB “My profile → Applications”<br><a href="https://vndb.org/u/tokens" target="_blank" rel="noopener noreferrer">Open vndb.org/u/tokens</a>',
+      'lib.connected': 'Connected to VNDB · {id}', 'lib.logout': 'Sign out', 'lib.logged_out': 'Signed out',
+      'detail.not_found': 'Title not found', 'detail.my_length': 'My playtime {v}', 'detail.log_length': 'Log playtime',
+      'detail.votes': '{n} ratings', 'detail.votes_n': '{n} ratings', 'detail.add_list': 'Add to list', 'detail.rate': 'Rate',
+      'detail.open_vndb': 'Open on VNDB',
+      'tab.about': 'About', 'tab.chars': 'Characters', 'tab.staff': 'Staff', 'tab.release': 'Releases',
+      'tab.shots': 'Screenshots', 'tab.rels': 'Relations',
+      'info.orig_title': 'Original title', 'info.released': 'Released', 'info.developer': 'Developer',
+      'info.platform': 'Platforms', 'info.languages': 'Languages', 'info.length': 'Length', 'info.rating': 'Rating',
+      'info.people': '{n} votes', 'info.staff': 'Main staff', 'info.aliases': 'Aliases',
+      'tagblock.cont': 'Content tags', 'tagblock.ero': 'Sexual tags', 'tagblock.tech': 'Technical tags',
+      'tagblock.links': 'External links',
+      'chars.loading': 'Loading characters', 'chars.empty': 'No character data', 'chars.limit': 'Showing the first 60 characters',
+      'staff.empty': 'No staff data', 'staff.more': '{n} more',
+      'shots.empty': 'No screenshots', 'rels.empty': 'No related titles',
+      'rel.loading': 'Loading releases', 'rel.empty': 'No release information',
+      'rel.mtl': ' (MTL)', 'rel.official': 'Official', 'rel.unofficial': 'Unofficial', 'rel.patch': 'Patch',
+      'rel.free': 'Freeware', 'rel.uncensored': 'Uncensored', 'rel.voiced': 'Voiced', 'rel.allages': 'All ages',
+      'rel.langs': 'Languages: {v}', 'rel.media': 'Media: {v}', 'rel.engine': 'Engine: {v}',
+      'rel.dev': 'Developed by: {v}', 'rel.pub': 'Published by: {v}',
+      'list.marked': 'Marked as “{name}”', 'list.removed': 'Removed from list', 'list.scored': 'Rated {n} / 10',
+      'list.saved': 'Save', 'list.saving': 'Saving…', 'list.processing': 'Working…', 'list.remove': 'Remove from list',
+      'list.remove_failed': 'Failed: {msg}', 'list.save_failed': 'Save failed: {msg}', 'list.expired': 'Session expired, please reconnect',
+      'needlogin.title': 'Connect a VNDB account first',
+      'needlogin.desc': 'Once connected, list status and ratings sync to your own account.',
+      'needlogin.only': 'Connect a VNDB account first', 'needlogin.go': 'Sign in',
+      'lib.in_list': 'In list', 'sheet.status': 'List status', 'sheet.add_list': 'Add to list', 'sheet.label_status': 'Status', 'sheet.remove': 'Remove from list',
+      'sheet.length_title': 'Log my playtime', 'sheet.hours': 'Hours', 'sheet.minutes': 'Minutes',
+      'sheet.hours_short': '{n}h',
+      'sheet.length_hint': 'Stored on this device only — the VNDB API has no playtime write endpoint.',
+      'sheet.rate_title': 'Rate this title', 'sheet.rate_current': ' · current {n}',
+      'length.cleared': 'Playtime cleared', 'length.saved': 'Logged {v}', 'length.save_failed': 'Submit failed: {msg}',
+      'lvl.1': 'Very short', 'lvl.2': 'Short', 'lvl.3': 'Medium', 'lvl.4': 'Long', 'lvl.5': 'Very long',
+      'dev.0': 'Finished', 'dev.1': 'In development', 'dev.2': 'Cancelled',
+      'sex.f': 'Female', 'sex.m': 'Male', 'sex.b': 'Both', 'sex.n': 'Unknown',
+      'role.main': 'Protagonist', 'role.primary': 'Main', 'role.side': 'Side', 'role.appears': 'Cameo',
+      'char.not_found': 'Character not found', 'char.other_group': 'Other',
+      'char.birthday': 'Birthday', 'char.age': 'Age', 'char.height': 'Height', 'char.weight': 'Weight',
+      'char.size': 'Measurements', 'char.measure': 'Measurements', 'char.cup': 'Cup', 'char.blood': 'Blood type', 'char.spoiler': 'spoiler',
+      'char.month_suffix': '', 'char.day_suffix': '',
+      'char.vns': 'Appears in · {n}', 'char.n_vns': '{n} titles', 'char.n_traits': '{n} traits',
+      'char.traits': 'Traits · {n}', 'char.traits_hidden': '{n} more groups hidden', 'char.aliases': 'Aliases',
+      'tag.not_found': 'Tag not found', 'tag.sort_by_rating': 'Sorted by rating',
+      'tag.n_vns': '{n} titles', 'tag.aliases': 'Aliases: ',
+      'cat.cont': 'Content', 'cat.ero': 'Sexual', 'cat.tech': 'Technical', 'cat.tag': 'Tag',
+      'me.title': 'Me', 'me.sub': 'Appearance, content and account',
+      'set.language': 'Interface language', 'set.language_desc': 'The whole interface updates immediately',
+      'set.lang.system': 'System', 'set.lang.zh': '简体中文', 'set.lang.en': 'English',
+      'set.lang_sheet_title': 'Interface language', 'set.lang_sheet_sub': 'Affects UI text only, not VN titles',
+      'set.lang_set': 'Interface language: {name}',
+      'set.appearance': 'Appearance', 'set.theme': 'Theme', 'set.theme_desc': 'VNDB dark navy by default',
+      'set.theme.dark': 'Navy', 'set.theme.light': 'Light', 'set.theme.system': 'System',
+      'set.title_lang': 'Title language', 'set.title_lang_desc': 'Show “{name}” first in detail and lists',
+      'set.content': 'Content', 'set.blur': 'Blur adult content', 'set.blur_desc': 'Covers with explicit content start blurred, tap to reveal',
+      'set.quality': 'Image quality', 'set.quality_desc': 'Data saver prefers thumbnails',
+      'set.quality.high': 'HD', 'set.quality.low': 'Saver',
+      'set.account': 'Account', 'set.not_logged_in': 'Not signed in', 'set.connected': 'VNDB account connected',
+      'set.login_desc': 'Sign in to sync your list and ratings', 'set.logout': 'Sign out', 'set.login': 'Sign in',
+      'set.data': 'Data', 'set.cache': 'Offline cache',
+      'set.cache_none': 'No cache yet — browsing fills it automatically', 'set.cache_fmt': '{n} entries · {kb} KB',
+      'set.clear_local': 'Clear local data', 'set.clear_local_desc': 'History, searches and settings',
+      'set.cache_cleared': 'Offline cache cleared', 'set.data_cleared': 'Local data cleared',
+      'set.about': 'About', 'set.about_desc': 'Data from the VNDB Kana API · prototype for UI and interaction only',
+      'set.val_theme': '',
+      'set.vndb_site': 'VNDB website', 'set.vndb_site_desc': 'Unofficial app; data copyright VNDB and its contributors',
+      'title_lang_sheet_sub': 'Language used for the main title and chapter list', 'title_lang_set': 'Title language: {name}',
+    },
+  };
+
+  const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  try { window.__I18N_MISS = new Set(); } catch (e) {}
+  function sysLocale() {
+    const l = (navigator.language || 'zh').toLowerCase();
+    return l.indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  function curLang() {
+    const want = state.settings.locale || 'system';
+    return want === 'system' ? sysLocale() : (want === 'en' ? 'en' : 'zh');
+  }
+  function t(key, vars) {
+    const lang = curLang();
+    const table = DICT[lang] || DICT.zh;
+    if (!table[key] && window.__I18N_MISS) window.__I18N_MISS.add(lang + ':' + key);
+    let s = table[key];
+    if (s == null) s = (DICT.zh[key] != null ? DICT.zh[key] : key);
+    if (vars) {
+      Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
+    }
+    return s;
+  }
+  function monName(m) {
+    if (curLang() === 'en') return MONTHS_EN[((m % 12) + 12) % 12];
+    return (m + 1) + ' 月';
+  }
+  /* 数据表按当前语言取文案：tr(LIST_STATUS, 2) -> '已完成' / 'Finished' */
+  function tr(map, key) {
+    if (map == null || key == null) return '';
+    const k = key + '.' + map[key];
+    const s = t(k);
+    return s === k ? map[key] : s;
+  }
+  function labelText(item) { return item == null ? '' : (typeof item === 'string' ? t(item) : t(item[0])); }
 
   function loadJSON(key, fallback) {
     try {
@@ -330,16 +662,23 @@
   function yearOf(s) {
     if (!s) return '';
     const m = String(s).match(/^(\d{4})/);
-    return m ? m[1] : '待定';
+    return m ? m[1] : t('common.tba');
   }
+  /* 发售日：中文「2026 年 3 月 5 日」/ 英文「5 Mar 2026」 */
   function dateCn(s) {
-    if (!s) return '未知';
-    if (s === 'TBA') return '待定';
+    if (!s) return t('common.unknown');
+    if (s === 'TBA') return t('common.tba');
     const m = String(s).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
     if (!m) return s;
-    let out = m[1] + ' 年';
-    if (m[2]) out += ' ' + Number(m[2]) + ' 月';
-    if (m[3]) out += ' ' + Number(m[3]) + ' 日';
+    const y = Number(m[1]), mo = m[2] ? Number(m[2]) : 0, d = m[3] ? Number(m[3]) : 0;
+    if (curLang() === 'en') {
+      if (d && mo) return t('md.month', { mon: monName(mo - 1), m: mo, d: d }) + ' ' + y;
+      if (mo) return t('ym.year_m', { y: y, mon: monName(mo - 1), m: mo });
+      return String(y);
+    }
+    let out = t('ym.year', { y: y });
+    if (mo) out = out + ' ' + mo + ' 月';
+    if (d) out = out + ' ' + d + ' 日';
     return out;
   }
   /* 我的时长：VNDB 没有写入接口，只存本机 */
@@ -359,34 +698,34 @@
   function myLengthText(minutes) {
     const h = Math.floor(minutes / 60);
     const m = Math.round(minutes % 60);
-    if (h && m) return h + ' 小时 ' + m + ' 分';
-    if (h) return h + ' 小时';
-    return m + ' 分';
+    if (h && m) return t('len.hm', { h, m });
+    if (h) return t('len.h', { h });
+    return t('len.m', { m });
   }
 
   function lengthShort(v) {
     if (v.length_minutes) {
       const h = Math.round(v.length_minutes / 60);
-      return h >= 1 ? h + ' 小时' : v.length_minutes + ' 分';
+      return h >= 1 ? t('len.h', { h }) : t('len.m', { m: v.length_minutes });
     }
-    return LENGTH_LABEL[v.length] || '';
+    return lengthLabel(v.length);
   }
   function lengthText(v) {
     if (v.length_minutes) {
       const h = Math.floor(v.length_minutes / 60);
       const m = v.length_minutes % 60;
-      return (h ? h + ' 小时 ' : '') + (m ? m + ' 分' : '');
+      return (h ? t('len.h', { h }) + ' ' : '') + (m ? t('len.m', { m }) : '');
     }
-    if (v.length) return LENGTH_LABEL[v.length] || '未知';
-    return '未知';
+    if (v.length) return lengthLabel(v.length) || t('common.unknown');
+    return t('common.unknown');
   }
   function platformText(list) {
-    if (!list || !list.length) return '未知';
-    return list.map(p => PLATFORMS[p] || p).join(' / ');
+    if (!list || !list.length) return t('common.unknown');
+    return list.map(p => platformName(p)).join(' / ');
   }
   function langText(list) {
-    if (!list || !list.length) return '未知';
-    return list.map(l => LANGS[l] || l).join(' · ');
+    if (!list || !list.length) return t('common.unknown');
+    return list.map(l => langName(l)).join(' · ');
   }
 
   /* 把 VNDB 描述里的 BBCode 简化成安全 HTML */
@@ -519,8 +858,8 @@
     const badge = opts.noBadge ? '' : ratingBadge(v);
     return '<div class="' + classes + '" data-cover>' +
       '<div class="ph sk"></div>' +
-      (src ? (land ? '<img class="bgfill" loading="lazy" decoding="async" src="' + esc(src) + '" alt="" aria-hidden="true">' : '') +
-        '<img class="fade" loading="lazy" decoding="async" src="' + esc(src) + '" alt="">' : '') +
+      (src ? (land ? '<img class="bgfill" loading="eager" decoding="async" src="' + esc(src) + '" alt="" aria-hidden="true">' : '') +
+        '<img class="fade" loading="eager" decoding="async" src="' + esc(src) + '" alt="">' : '') +
       badge +
       '</div>';
   }
@@ -542,8 +881,8 @@
     return out + '</div>';
   }
   function errorCard(err, retryLabel) {
-    return '<div class="err-card"><h3>加载失败</h3><p>' + esc(err && err.message ? err.message : err) +
-      '</p><button class="btn" data-act="retry">' + icon('refresh') + (retryLabel || '重试') + '</button></div>';
+    return '<div class="err-card"><h3>' + esc(t('common.failed')) + '</h3><p>' + esc(err && err.message ? err.message : err) +
+      '</p><button class="btn" data-act="retry">' + icon('refresh') + esc(retryLabel || t('common.retry')) + '</button></div>';
   }
 
   /* ---------------- toast / sheet / lightbox ---------------- */
@@ -638,6 +977,36 @@
       }
     }
   }, true);
+
+  /* 缓存命中的图片不会再有 load 事件（complete 早就为 true），
+     必须主动补一次，否则 opacity:0 会让封面一直空白 */
+  function syncLoadedImages(root) {
+    const scope = root || document;
+    const imgs = scope.querySelectorAll('img.fade:not(.in)');
+    for (let i = 0; i < imgs.length; i++) {
+      const t = imgs[i];
+      if (t.complete && t.naturalWidth) t.classList.add('in');
+    }
+    const bgs = scope.querySelectorAll('[data-cover] .ph');
+    for (let i = 0; i < bgs.length; i++) {
+      const cover = bgs[i].parentElement;
+      const img = cover && cover.querySelector('img.fade');
+      if (img && img.classList.contains('in')) bgs[i].style.display = 'none';
+    }
+  }
+  window.__syncImages = syncLoadedImages;
+
+  /* 新插入的 DOM 里如果有已缓存的图片，同样补一次；
+     用微任务批量处理，避免每张图各跑一遍 */
+  let syncQueued = false;
+  function queueSync() {
+    if (syncQueued) return;
+    syncQueued = true;
+    queueMicrotask(() => { syncQueued = false; syncLoadedImages(); });
+  }
+  const imgObserver = new MutationObserver(queueSync);
+  imgObserver.observe(document.documentElement, { childList: true, subtree: true });
+
   document.addEventListener('error', (e) => {
     const t = e.target;
     if (t && t.tagName === 'IMG' && t.parentElement) {
@@ -665,17 +1034,24 @@
 
   function chipHtml(chips, activeId) {
     return chips.map(c =>
-      '<button class="chip' + (c.id === activeId ? ' is-on' : '') + '" data-chip="' + c.id + '">' + esc(c.label) + '</button>'
+      '<button class="chip' + (c.id === activeId ? ' is-on' : '') + '" data-chip="' + c.id + '">' + esc(t(c.label)) + '</button>'
     ).join('');
+  }
+
+  /* 发现页：居中的大搜索 + 横向筛选条 + 精选大卡 + 三列网格 */
+  function homeHeaderHtml() {
+    return '<div class="home-head">' +
+      '<div class="home-title-row"><h1 class="home-title">' + esc(t('home.title')) + '</h1>' +
+      '<button class="home-icon-btn" data-act="go-search" aria-label="' + esc(t('home.search')) + '">' + icon('search') + '</button></div>' +
+      '<button class="home-search" data-act="go-search">' + icon('search') +
+      '<span>' + esc(t('home.search_ph')) + '</span></button></div>' +
+      '<div class="chips" id="homeChips">' + chipHtml(HOME_CHIPS, homeState.chip.id) + '</div>';
   }
 
   async function renderHome() {
     const runId = ++navSeq;
     if (homeState.items.length) { paintHome(); return; }
-    screen.innerHTML = '<div class="home-top"><button class="home-search" data-act="go-search">' +
-      icon('search') + '<span>搜索作品、标签、角色…</span></button></div>' +
-      '<div class="chips">' + chipHtml(HOME_CHIPS, homeState.chip.id) + '</div>' +
-      skeletonGrid(9);
+    screen.innerHTML = homeHeaderHtml() + skeletonGrid(9);
     try {
       const chip = homeState.chip;
       const filters = chip.filters.length === 0 ? [] :
@@ -693,15 +1069,18 @@
   }
 
   function paintHome() {
+    const items = homeState.items;
+    const hero = items[0];
+    const rest = items.slice(1);
     screen.innerHTML =
-      '<div class="home-top"><button class="home-search" data-act="go-search">' +
-        icon('search') + '<span>搜索作品、标签、角色…</span></button></div>' +
-      '<div class="chips" id="homeChips">' + chipHtml(HOME_CHIPS, homeState.chip.id) + '</div>' +
+      homeHeaderHtml() +
       '<div id="quoteSlot"></div>' +
+      (hero ? heroCardHtml(hero) : '') +
       '<div class="section-head"><div class="section-title"><span class="dot"></span>' +
-        esc(homeState.chip.label) + '推荐</div><div class="section-more">' + (homeState.items.length ? homeState.items.length + '+ 部' : '') + '</div></div>' +
-      '<div class="grid" id="homeGrid">' + homeState.items.map(v => cardHtml(v, { sub: yearOf(v.released) })).join('') + '</div>' +
-      '<div class="loader" id="homeLoader" hidden><span class="spin"></span>加载中</div>' +
+        esc(t(homeState.chip.label)) + ' ' + esc(t('home.chip_rec')) + '</div>' +
+        '<div class="section-more">' + (items.length ? items.length + t('home.more') : '') + '</div></div>' +
+      '<div class="grid" id="homeGrid">' + rest.map(v => cardHtml(v, { sub: yearOf(v.released) })).join('') + '</div>' +
+      '<div class="loader" id="homeLoader" hidden><span class="spin"></span>' + esc(t('common.loading')) + '</div>' +
       '<div id="sentinel" style="height:1px"></div>';
 
     $('#homeChips').addEventListener('click', (e) => {
@@ -716,10 +1095,26 @@
       renderHome();
     });
 
-    if (homeState.more) {
-      observeSentinel(() => loadHomeMore());
-    }
+    if (homeState.more) observeSentinel(() => loadHomeMore());
     loadDailyQuote();
+    syncLoadedImages(screen);
+    setTimeout(() => syncLoadedImages(screen), 220);
+  }
+
+  /* 精选大卡：宽幅封面 + 标题 + 评分/年份/平台 */
+  function heroCardHtml(v) {
+    const rating = v.rating ? (v.rating / 10).toFixed(1) : '';
+    const n = v.votecount || 0;
+    const meta = [];
+    if (v.released) meta.push(String(v.released).slice(0, 4));
+    if (v.platforms && v.platforms.length) meta.push(platformText(v.platforms.slice(0, 2)));
+    return '<article class="hero-card" data-vn="' + esc(v.id) + '">' +
+      coverHtml(v, { cls: 'hero-cover', noBadge: true }) +
+      '<div class="hero-info">' +
+        (rating ? '<span class="hero-score">★ ' + rating + '</span>' : '') +
+        '<h2 class="hero-title">' + esc(titleOf(v)) + '</h2>' +
+        '<div class="hero-meta">' + meta.map(esc).join(' · ') + (n ? ' · ' + esc(t('detail.votes_n', { n })) : '') + '</div>' +
+      '</div></article>';
   }
 
   /* ---------------- 每日台词 ---------------- */
@@ -733,7 +1128,7 @@
     return '<div class="quote-card"' + (vn.id ? ' data-vn="' + esc(vn.id) + '"' : '') + '>' +
       '<p class="q-text">' + esc(q.quote || '') + '</p>' +
       '<div class="q-foot">' + face + '<span class="q-vn">' + who + '</span>' +
-      '<span class="q-tag">每日台词</span></div></div>';
+      '<span class="q-tag">' + esc(t('home.quote')) + '</span></div></div>';
   }
 
   async function loadDailyQuote() {
@@ -776,7 +1171,7 @@
       }
       if (!homeState.more && loader) loader.remove();
     } catch (e) {
-      toast('加载更多失败');
+      toast(t('common.more_failed'));
     } finally {
       homeState.loading = false;
       const l = $('#homeLoader');
@@ -788,18 +1183,23 @@
   const calState = {
     y: new Date().getFullYear(),
     m: new Date().getMonth(),
-    cache: new Map(),
+    w: -1,            /* 当前周序号，-1 = 自动定位到最后一页（最新一周） */
+    weekCache: new Map(),   /* key = "YYYY-MM-DD~YYYY-MM-DD" */
   };
 
   async function renderCalendar() {
     const runId = ++navSeq;
     const y = calState.y, m = calState.m;
     screen.innerHTML =
-      '<div class="page-head" style="padding-bottom:6px"><div><h1 class="page-title">发售日历</h1>' +
-      '<div class="page-sub">按发售月份浏览视觉小说</div></div></div>' +
+      '<div class="page-head" style="padding-bottom:6px"><div><h1 class="page-title">' + esc(t('cal.title')) + '</h1>' +
+      '<div class="page-sub">' + esc(t('cal.sub')) + '</div></div></div>' +
       '<div class="month-bar"><button class="icon-btn" data-act="cal-prev">' + icon('chevL') + '</button>' +
-      '<div class="month-label">' + y + ' 年 ' + (m + 1) + ' 月</div>' +
+      '<div class="month-label">' + esc(monthTitle(y, m)) + '</div>' +
       '<button class="icon-btn" data-act="cal-next">' + icon('chevR') + '</button></div>' +
+      '<div class="cal-nav" id="calNav">' +
+      '<button class="icon-btn" data-act="cal-week-prev">' + icon('chevL') + '</button>' +
+      '<div class="cal-week-label" id="calWeekLabel">' + esc(t('cal.this_week')) + '</div>' +
+      '<button class="icon-btn" data-act="cal-week-next">' + icon('chevR') + '</button></div>' +
       '<div id="calBody">' + skeletonGrid(9) + '</div>';
 
     $('.month-bar').addEventListener('click', (e) => {
@@ -810,69 +1210,124 @@
       } else {
         calState.m++; if (calState.m > 11) { calState.m = 0; calState.y++; }
       }
+      calState.w = -1;  /* 换月后回到最新一周 */
       screen.scrollTop = 0;
-      renderCalendar();
+      renderCalendar();   /* 重建整页，月份标题与周导航一起刷新 */
     });
 
-    const key = y + '-' + m;
-    if (calState.cache.has(key)) { paintCalendar(calState.cache.get(key), y, m); return; }
+    /* 周翻页：在当月内按周切换，每次只拉这一周的数据 */
+    $('#calNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const weeks = calWeeks(y, m);
+      if (!weeks.length) return;
+      const cur = (calState.w < 0 || calState.w >= weeks.length) ? weeks.length - 1 : calState.w;
+      const next = btn.dataset.act === 'cal-week-prev' ? cur - 1 : cur + 1;
+      if (next < 0 || next >= weeks.length) return;
+      calState.w = next;
+      screen.scrollTop = 0;
+      renderWeekCalendar();
+    });
 
+    await renderWeekCalendar();
+  }
+
+  /* 按周加载：VNDB 的 released 是字符串，
+     "2026" 这类只到年份的条目会排在 "2026-12-01" 之后，
+     一次查整月时首页很容易被它们占满、取不到月底的日期。
+     改成每次只查一周，范围小就不会被挤掉。 */
+  async function renderWeekCalendar() {
+    const runId = ++navSeq;
+    const body = $('#calBody');
+    if (!body) return;
+    const y = calState.y, m = calState.m;
+    const weeks = calWeeks(y, m);
+    const idx = (calState.w < 0 || calState.w >= weeks.length) ? weeks.length - 1 : calState.w;
+    calState.w = idx;
+    const seg = weeks[idx];
+    const pad = (n) => String(n).padStart(2, '0');
+    const mm = pad(m + 1);
+    const lo = y + '-' + mm + '-' + pad(seg.a);
+    const hi = y + '-' + mm + '-' + pad(seg.b);
+    const key = lo + '~' + hi;
+
+    const label = $('#calWeekLabel');
+    if (label) label.textContent = weekLabelWithMonth(seg, m);
+    const prevBtn = $('[data-act="cal-week-prev"]');
+    const nextBtn = $('[data-act="cal-week-next"]');
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === weeks.length - 1;
+
+    if (calState.weekCache.has(key)) {
+      paintWeek(calState.weekCache.get(key), y, m, seg);
+      return;
+    }
+
+    body.innerHTML = skeletonGrid(6);
     try {
-      const start = y + '-' + String(m + 1).padStart(2, '0') + '-01';
-      const ny = m === 11 ? y + 1 : y;
-      const nm = m === 11 ? 1 : m + 2;
-      const end = ny + '-' + String(nm).padStart(2, '0') + '-01';
       const data = await vnList({
-        filters: ['and', ['released', '>=', start], ['released', '<', end]],
-        sort: 'released', reverse: true, results: 100,
+        filters: ['and', ['released', '>=', lo], ['released', '<=', hi]],
+        sort: 'released', reverse: false, results: 100,
         fields: CARD_FIELDS,
       });
       if (runId !== navSeq) return;
-      calState.cache.set(key, data.results || []);
-      paintCalendar(data.results || [], y, m);
+      const items = (data.results || []).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(String(v.released || '')));
+      calState.weekCache.set(key, items);
+      paintWeek(items, y, m, seg);
     } catch (err) {
       if (runId !== navSeq) return;
-      $('#calBody').innerHTML = errorCard(err);
+      body.innerHTML = errorCard(err);
     }
   }
 
-  function paintCalendar(allItems, y, m) {
+  /* 当月按周切块：周一到周日，段内日期升序 */
+  function calWeeks(y, m) {
+    const days = new Date(y, m + 1, 0).getDate();
+    const segs = [];
+    let cur = null;
+    for (let d = 1; d <= days; d++) {
+      const wd = (new Date(y, m, d).getDay() + 6) % 7;  /* 0 = 周一 */
+      if (!cur || wd === 0) { cur = { a: d, b: d }; segs.push(cur); } else { cur.b = d; }
+    }
+    return segs;
+  }
+  /* 月份标题：中文「2026 年 12 月」/ 英文「Dec 2026」 */
+  function monthTitle(y, m) {
+    return t('ym.year_m', { y, m: m + 1, mon: monName(m) });
+  }
+  function weekLabel(seg) {
+    return t('cal.week', { a: seg.a, b: seg.b });
+  }
+  function weekLabelWithMonth(seg, m) {
+    return t('cal.week_m', { mon: monName(m), a: seg.a, b: seg.b });
+  }
+
+  function paintWeek(weekItems, y, m, seg) {
     const body = $('#calBody');
     if (!body) return;
-    /* 只保留本月完整日期，避免 "2026" 这类只到年份的条目混进当月 */
-    const prefix = y + '-' + String(m + 1).padStart(2, '0');
-    const items = (allItems || []).filter(v => String(v.released || '').startsWith(prefix));
-    if (!items.length) {
+    if (!weekItems.length) {
       body.innerHTML = '<div class="empty"><div class="big">' + icon('calendar') + '</div>' +
-        '<h3>这个月没有记录</h3><p>' + y + ' 年 ' + (m + 1) + ' 月暂时没有已公布发售日的作品。</p></div>';
+        '<h3>' + esc(t('cal.empty_title')) + '</h3><p>' +
+        esc(t('cal.empty_body', { ym: monthTitle(y, m) + ' ' + weekLabel(seg) })) + '</p></div>';
       return;
     }
+
     const groups = new Map();
-    items.forEach(v => {
+    weekItems.forEach(v => {
       const d = String(v.released || '');
       if (!groups.has(d)) groups.set(d, []);
       groups.get(d).push(v);
     });
-    /* 完整日期在前，只有月份/年份的放最后 */
-    const keys = Array.from(groups.keys()).sort((a, b) => {
-      const af = /^\d{4}-\d{2}-\d{2}$/.test(a) ? 0 : 1;
-      const bf = /^\d{4}-\d{2}-\d{2}$/.test(b) ? 0 : 1;
-      if (af !== bf) return af - bf;
-      return String(b).localeCompare(String(a));
-    });
+    const keys = Array.from(groups.keys()).sort();
     let html = '';
     keys.forEach((date) => {
       const list = groups.get(date);
       const full = date.match(/^\d{4}-(\d{2})-(\d{2})$/);
-      const monthOnly = date.match(/^\d{4}-(\d{2})$/);
-      let head = date;
-      if (full) {
-        head = full[1].replace(/^0/, '') + ' 月 ' + full[2].replace(/^0/, '') + ' 日';
-      } else if (monthOnly) {
-        head = '日期未定';
-      }
+      const head = full ? t('md.month', { mon: monName(Number(full[1]) - 1), m: Number(full[1]), d: Number(full[2]) }) : date;
+      const wd = full ? t('wd.' + ((new Date(Number(full[1]) - 1, Number(full[2])).getDay() + 6) % 7)) : '';
       html += '<section><div class="date-head"><span>' + esc(head) + '</span>' +
-        '<i>' + list.length + '</i></div>' +
+        (wd ? '<em>' + esc(wd) + '</em>' : '') +
+        '<i>' + esc(t('cal.n_items', { n: list.length })) + '</i></div>' +
         '<div class="grid">' + list.map(v => cardHtml(v, { sub: '' })).join('') + '</div></section>';
     });
     body.innerHTML = html;
@@ -924,8 +1379,8 @@
   function renderSearch() {
     screen.innerHTML =
       '<div class="search-wrap"><div class="search-box">' + icon('search') +
-        '<input id="q" type="search" enterkeyhint="search" placeholder="搜索作品、别名…" value="' + esc(searchState.q) + '">' +
-        '<button class="icon-sq" data-act="open-filters" aria-label="筛选">' + icon('sliders') + '</button>' +
+        '<input id="q" type="search" enterkeyhint="search" placeholder="' + esc(t('search.ph')) + '" value="' + esc(searchState.q) + '">' +
+        '<button class="icon-sq" data-act="open-filters" aria-label="' + esc(t('search.filters')) + '">' + icon('sliders') + '</button>' +
       '</div></div>' +
       '<div id="searchBody"></div>';
 
@@ -956,13 +1411,13 @@
     const body = $('#searchBody');
     const recent = state.recent.slice(0, 6);
     body.innerHTML =
-      '<div class="section-head" style="padding-top:8px"><div class="section-title"><span class="dot"></span>热门标签</div></div>' +
+      '<div class="section-head" style="padding-top:8px"><div class="section-title"><span class="dot"></span>' + esc(t('search.hot_tags')) + '</div></div>' +
       '<div class="tags" style="padding:0 16px;gap:8px">' +
-        HOT_TAGS.map(t => '<button class="tag" data-hot-tag="' + t[1] + '">' + esc(t[0]) + '</button>').join('') +
+        HOT_TAGS.map(x => '<button class="tag" data-hot-tag="' + x[1] + '">' + esc(t(x[0])) + '</button>').join('') +
       '</div>' +
       (recent.length ?
-        '<div class="section-head"><div class="section-title"><span class="dot"></span>最近浏览</div>' +
-        '<div class="section-more" data-act="clear-recent">清空</div></div>' +
+        '<div class="section-head"><div class="section-title"><span class="dot"></span>' + esc(t('search.recent')) + '</div>' +
+        '<div class="section-more" data-act="clear-recent">' + esc(t('search.clear_recent')) + '</div></div>' +
         '<div class="hscroll" style="display:flex;gap:11px;overflow-x:auto;padding:0 16px 6px">' +
           recent.map(v => '<div class="mini" data-vn="' + esc(v.id) + '" style="width:88px;flex:none">' +
             '<div class="cover" style="aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--bg-2)">' +
@@ -972,7 +1427,7 @@
           '</div>').join('') +
         '</div>' : '') +
       '<div class="empty" style="padding-top:34px"><div class="big">' + icon('search') + '</div>' +
-        '<h3>找一部想玩的</h3><p>输入标题、别名或英文名；也可以用标签、平台、年份筛选。</p></div>';
+        '<h3>' + esc(t('search.empty_title')) + '</h3><p>' + esc(t('search.empty_body')) + '</p></div>';
 
     body.addEventListener('click', (e) => {
       const tagBtn = e.target.closest('[data-hot-tag]');
@@ -1024,20 +1479,23 @@
     if (!body) return;
     if (!searchState.items.length) {
       body.innerHTML = '<div class="empty"><div class="big">' + icon('search') + '</div>' +
-        '<h3>没有找到结果</h3><p>换个关键词，或者放宽筛选条件试试。</p></div>';
+        '<h3>' + esc(t('search.none_title')) + '</h3><p>' + esc(t('search.none_body')) + '</p></div>';
       return;
     }
     body.innerHTML =
-      '<div class="result-meta"><span>已加载 <b>' + searchState.items.length + '</b> 部作品' +
-        (more ? '，可继续下拉' : '') + '</span><span>' + sortLabel() + '</span></div>' +
+      '<div class="result-meta"><span>' + t('search.loaded', { n: searchState.items.length }) +
+        (more ? esc(t('search.more_hint')) : '') + '</span><span>' + esc(sortLabel()) + '</span></div>' +
       '<div class="grid" id="searchGrid">' + searchState.items.map(v => cardHtml(v, { sub: yearOf(v.released) })).join('') + '</div>' +
-      '<div class="loader" id="searchLoader" hidden><span class="spin"></span>加载中</div>' +
+      '<div class="loader" id="searchLoader" hidden><span class="spin"></span>' + esc(t('common.loading')) + '</div>' +
       '<div id="sentinel" style="height:1px"></div>';
     if (more) observeSentinel(loadSearchMore);
   }
 
+  function searchSortKey(id) { return 'sort.' + id; }
   function sortLabel() {
-    return ({ relevance: '相关度', rating: '评分最高', released: '最新发售', votecount: '评价最多', title: '标题' })[searchState.sort] || '';
+    const k = searchSortKey(searchState.sort);
+    const s = t(k);
+    return s === k ? '' : s;
   }
 
   async function loadSearchMore() {
@@ -1058,7 +1516,7 @@
       }
     } catch (e) {
       searchState.page--;
-      toast('加载更多失败');
+      toast(t('common.more_failed'));
     } finally {
       searchState.loading = false;
       const l = $('#searchLoader');
@@ -1066,51 +1524,51 @@
     }
   }
 
-  const FILTER_PLATFORMS = [['win', 'Windows'], ['swi', 'Switch'], ['ps5', 'PS5'], ['ps4', 'PS4'], ['ps2', 'PS2'], ['and', 'Android'], ['ios', 'iOS'], ['lin', 'Linux'], ['mac', 'Mac'], ['web', '网页']];
+  const FILTER_PLATFORMS = [['win', 'Windows'], ['swi', 'Switch'], ['ps5', 'PS5'], ['ps4', 'PS4'], ['ps2', 'PS2'], ['and', 'Android'], ['ios', 'iOS'], ['lin', 'Linux'], ['mac', 'Mac'], ['web', 'Web']];
   const FILTER_YEARS = ['2025', '2024', '2023', '2022', '2021', '2020', '2018', '2015', '2010', '2005'];
 
   function openFilterSheet() {
     const tagsHtml = searchState.tags.length
       ? searchState.tags.map(t => '<button class="opt on" data-del-tag="' + esc(t) + '">' + esc(tagName(t)) + ' ×</button>').join('')
-      : '<span class="muted" style="font-size:12px">还没有选择标签</span>';
+      : '<span class="muted" style="font-size:12px">' + esc(t('filters.no_tags')) + '</span>';
 
     const sheet = openSheet(
-      '<h2>筛选</h2><div class="s-sub">组合条件会同时生效</div>' +
-      '<div class="sheet-section"><h4>排序</h4><div class="opt-row" id="sortRow">' +
-        [['relevance', '相关度'], ['rating', '评分最高'], ['released', '最新发售'], ['votecount', '评价最多'], ['title', '标题']]
-          .map(o => '<button class="opt' + (searchState.sort === o[0] ? ' on' : '') + '" data-sort="' + o[0] + '">' + o[1] + '</button>').join('') +
+      '<h2>' + esc(t('filters.title')) + '</h2><div class="s-sub">' + esc(t('filters.sub')) + '</div>' +
+      '<div class="sheet-section"><h4>' + esc(t('filters.sort')) + '</h4><div class="opt-row" id="sortRow">' +
+        ['relevance', 'rating', 'released', 'votecount', 'title']
+          .map(o => '<button class="opt' + (searchState.sort === o ? ' on' : '') + '" data-sort="' + o + '">' + esc(t(searchSortKey(o))) + '</button>').join('') +
       '</div></div>' +
-      '<div class="sheet-section"><h4>平台</h4><div class="opt-row" id="platRow">' +
-        FILTER_PLATFORMS.map(p => '<button class="opt' + (searchState.platforms.includes(p[0]) ? ' on' : '') + '" data-plat="' + p[0] + '">' + p[1] + '</button>').join('') +
+      '<div class="sheet-section"><h4>' + esc(t('filters.platform')) + '</h4><div class="opt-row" id="platRow">' +
+        FILTER_PLATFORMS.map(p => '<button class="opt' + (searchState.platforms.includes(p[0]) ? ' on' : '') + '" data-plat="' + p[0] + '">' + esc(p[1]) + '</button>').join('') +
       '</div></div>' +
-      '<div class="sheet-section"><h4>年份</h4><div class="opt-row" id="yearRow">' +
+      '<div class="sheet-section"><h4>' + esc(t('filters.year')) + '</h4><div class="opt-row" id="yearRow">' +
         FILTER_YEARS.map(y => '<button class="opt' + (searchState.years.includes(y) ? ' on' : '') + '" data-year="' + y + '">' + y + '</button>').join('') +
       '</div></div>' +
-      '<div class="sheet-section"><h4>时长</h4><div class="opt-row" id="lenRow">' +
-        [['1', '很短'], ['2', '短'], ['3', '中等'], ['4', '长'], ['5', '很长']]
-          .map(l => '<button class="opt' + (searchState.lengths.includes(l[0]) ? ' on' : '') + '" data-len="' + l[0] + '">' + l[1] + '</button>').join('') +
+      '<div class="sheet-section"><h4>' + esc(t('filters.length')) + '</h4><div class="opt-row" id="lenRow">' +
+        ['1', '2', '3', '4', '5']
+          .map(l => '<button class="opt' + (searchState.lengths.includes(l) ? ' on' : '') + '" data-len="' + l + '">' + esc(lengthLabel(l)) + '</button>').join('') +
       '</div></div>' +
-      '<div class="sheet-section"><h4>评分下限</h4><div class="opt-row" id="rateRow">' +
-        [[0, '不限'], [70, '7.0+'], [75, '7.5+'], [80, '8.0+'], [85, '8.5+']]
-          .map(r => '<button class="opt' + (searchState.rating === r[0] ? ' on' : '') + '" data-rate="' + r[0] + '">' + r[1] + '</button>').join('') +
+      '<div class="sheet-section"><h4>' + esc(t('filters.rating')) + '</h4><div class="opt-row" id="rateRow">' +
+        [[0, 'sort.none'], [70, '7.0+'], [75, '7.5+'], [80, '8.0+'], [85, '8.5+']]
+          .map(r => '<button class="opt' + (searchState.rating === r[0] ? ' on' : '') + '" data-rate="' + r[0] + '">' + esc(r[1].indexOf('.') > 0 ? t(r[1]) : r[1]) + '</button>').join('') +
       '</div></div>' +
-      '<div class="sheet-section"><h4>标签</h4><div class="opt-row" id="tagRow">' + tagsHtml + '</div>' +
-        '<div class="field" style="margin-top:10px"><input id="tagInput" placeholder="搜索标签，例如 Romance"></div>' +
+      '<div class="sheet-section"><h4>' + esc(t('filters.tags')) + '</h4><div class="opt-row" id="tagRow">' + tagsHtml + '</div>' +
+        '<div class="field" style="margin-top:10px"><input id="tagInput" placeholder="' + esc(t('filters.tag_ph')) + '"></div>' +
         '<div class="opt-row" id="tagResults"></div>' +
       '</div>' +
-      '<div class="sheet-foot"><button class="btn" data-act="reset-filters">重置</button>' +
-      '<button class="btn primary" data-act="apply-filters">查看结果</button></div>',
+      '<div class="sheet-foot"><button class="btn" data-act="reset-filters">' + esc(t('filters.reset')) + '</button>' +
+      '<button class="btn primary" data-act="apply-filters">' + esc(t('filters.apply')) + '</button></div>',
       (root) => {
         root.addEventListener('click', (e) => {
-          const t = e.target.closest('button');
-          if (!t) return;
-          if (t.dataset.sort) { searchState.sort = t.dataset.sort; t.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b === t)); }
-          if (t.dataset.plat) { toggleIn(searchState.platforms, t.dataset.plat); t.classList.toggle('on'); }
-          if (t.dataset.year) { toggleIn(searchState.years, t.dataset.year); t.classList.toggle('on'); }
-          if (t.dataset.len) { toggleIn(searchState.lengths, t.dataset.len); t.classList.toggle('on'); }
-          if (t.dataset.rate) {
-            searchState.rating = Number(t.dataset.rate);
-            t.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b === t));
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          if (btn.dataset.sort) { searchState.sort = btn.dataset.sort; btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b === btn)); }
+          if (btn.dataset.plat) { toggleIn(searchState.platforms, btn.dataset.plat); btn.classList.toggle('on'); }
+          if (btn.dataset.year) { toggleIn(searchState.years, btn.dataset.year); btn.classList.toggle('on'); }
+          if (btn.dataset.len) { toggleIn(searchState.lengths, btn.dataset.len); btn.classList.toggle('on'); }
+          if (btn.dataset.rate) {
+            searchState.rating = Number(btn.dataset.rate);
+            btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', b === btn));
           }
           if (t.dataset.delTag) {
             searchState.tags = searchState.tags.filter(x => x !== t.dataset.delTag);
@@ -1147,7 +1605,7 @@
               res.innerHTML = (data.results || []).map(t =>
                 '<button class="opt' + (searchState.tags.includes(t.id) ? ' on' : '') + '" data-add-tag="' + esc(t.id) + '">' +
                 esc(t.name) + ' <span style="opacity:.5">' + t.vn_count + '</span></button>').join('');
-            } catch (e) { res.innerHTML = '<span class="muted">搜索失败</span>'; }
+            } catch (e) { res.innerHTML = '<span class="muted">' + esc(t('common.search_failed')) + '</span>'; }
           }, 300);
         });
       }
@@ -1156,8 +1614,8 @@
   }
 
   function tagName(id) {
-    const hit = HOT_TAGS.find(t => t[1] === id);
-    return hit ? hit[0] : id;
+    const hit = HOT_TAGS.find(x => x[1] === id);
+    return hit ? t(hit[0]) : id;
   }
   function toggleIn(arr, val) {
     const i = arr.indexOf(val);
@@ -1197,7 +1655,7 @@
     const lengthPill = (vn.length_minutes || vn.length) ? '<span class="pill ghost">' + esc(lengthShort(vn)) + '</span>' : '';
     const myLen = getMyLength(vn.id);
     const myLenPill = '<button class="pill ghost" id="myLenPill" data-act="my-length">' + icon('clock') +
-      (myLen ? '我的时长 ' + esc(myLengthText(myLen)) : '记录时长') + '</button>';
+      esc(myLen ? t('detail.my_length', { v: myLengthText(myLen) }) : t('detail.log_length')) + '</button>';
 
     screen.innerHTML =
       '<div class="detail">' +
@@ -1219,23 +1677,22 @@
               '<div class="d-title-row"><span class="lang">' + r[0] + '</span><span>' + esc(r[1]) + '</span></div>').join('') + '</div>' : '') +
             '<div class="d-pills">' +
               (rating ? '<span class="pill hi">' + icon('star') + ' ' + rating + '</span>' : '') +
-              (vn.votecount ? '<span class="pill ghost">' + votesFmt(vn.votecount) + ' 评价</span>' : '') +
+              (vn.votecount ? '<span class="pill ghost">' + esc(t('detail.votes', { n: votesFmt(vn.votecount) })) + '</span>' : '') +
               '<span class="pill ghost">' + esc(yearOf(vn.released)) + '</span>' +
               lengthPill +
               myLenPill +
             '</div>' +
             '<div class="d-actions">' +
-              '<button class="btn primary" data-act="list">' + icon('plus') + '加入收藏</button>' +
-              '<button class="btn" data-act="vote">' + icon('star') + '评分</button>' +
-              '<button class="btn ghost" data-act="open-vndb" aria-label="在 VNDB 打开">' + icon('link') + '</button>' +
+              '<button class="btn primary" data-act="list">' + icon('plus') + esc(t('detail.add_list')) + '</button>' +
+              '<button class="btn" data-act="vote">' + icon('star') + esc(t('detail.rate')) + '</button>' +
+              '<button class="btn ghost" data-act="open-vndb" aria-label="' + esc(t('detail.open_vndb')) + '">' + icon('link') + '</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<nav class="d-tabs" id="dTabs">' +
-          ['简介|about', '角色|chars', '制作|staff', '发行|release', '截图|shots', '相关|rels'].map((t, i) => {
-            const [label, key] = t.split('|');
-            return '<button class="d-tab' + (i === 0 ? ' is-on' : '') + '" data-dtab="' + key + '">' + label + '</button>';
-          }).join('') +
+          ['about', 'chars', 'staff', 'release', 'shots', 'rels'].map((key, i) =>
+            '<button class="d-tab' + (i === 0 ? ' is-on' : '') + '" data-dtab="' + key + '">' + esc(t('tab.' + key)) + '</button>'
+          ).join('') +
         '</nav>' +
         '<div class="d-body" id="dBody"></div>' +
       '</div>';
@@ -1296,27 +1753,27 @@
 
     return (vn.description ?
       '<div class="desc clamped" id="desc">' + formatDesc(vn.description) + '</div>' +
-      '<button class="more-btn" data-act="more-desc">展开全部</button>' : '<div class="desc muted">暂无简介。</div>') +
+      '<button class="more-btn" data-act="more-desc">' + esc(t('common.expand')) + '</button>' : '<div class="desc muted">' + esc(t('common.none_desc')) + '</div>') +
       '<div class="info-card">' +
-        row('原名', vn.alttitle || (vn.titles || []).filter(t => t.main).map(t => t.title)[0] || '—') +
-        row('发售日', dateCn(vn.released) + (vn.devstatus != null ? ' · ' + (DEVSTATUS[vn.devstatus] || '') : '')) +
-        row('开发商', devs || '—') +
-        row('平台', platformText(vn.platforms)) +
-        row('语言', langText(vn.languages)) +
-        row('时长', lengthText(vn)) +
-        row('评分', (rating || '—') + (vn.votecount ? '（' + votesFmt(vn.votecount) + ' 人）' : '')) +
-        (staffLine ? row('主要制作', staffLine) : '') +
-        ((vn.aliases || []).length ? row('别名', vn.aliases.slice(0, 4).join(' / ')) : '') +
+        row(t('info.orig_title'), vn.alttitle || (vn.titles || []).filter(x => x.main).map(x => x.title)[0] || '—') +
+        row(t('info.released'), dateCn(vn.released) + (vn.devstatus != null && t(DEVSTATUS[vn.devstatus]) !== DEVSTATUS[vn.devstatus] ? ' · ' + t(DEVSTATUS[vn.devstatus]) : '')) +
+        row(t('info.developer'), devs || '—') +
+        row(t('info.platform'), platformText(vn.platforms)) +
+        row(t('info.languages'), langText(vn.languages)) +
+        row(t('info.length'), lengthText(vn)) +
+        row(t('info.rating'), (rating || '—') + (vn.votecount ? ' (' + t('info.people', { n: votesFmt(vn.votecount) }) + ')' : '')) +
+        (staffLine ? row(t('info.staff'), staffLine) : '') +
+        ((vn.aliases || []).length ? row(t('info.aliases'), vn.aliases.slice(0, 4).join(' / ')) : '') +
       '</div>' +
-      tagBlock('内容标签', contTags) +
-      tagBlock('性内容标签', eroTags, 'ero') +
-      tagBlock('技术标签', techTags) +
-      (links ? '<div class="tag-block"><h4>外部链接</h4><div class="tags">' + links + '</div></div>' : '') +
+      tagBlock(t('tagblock.cont'), contTags) +
+      tagBlock(t('tagblock.ero'), eroTags, 'ero') +
+      tagBlock(t('tagblock.tech'), techTags) +
+      (links ? '<div class="tag-block"><h4>' + esc(t('tagblock.links')) + '</h4><div class="tags">' + links + '</div></div>' : '') +
       '<div style="height:10px"></div>';
   }
 
   function row(k, v) {
-    return '<div class="info-row"><div class="k">' + k + '</div><div class="v">' + esc(v) + '</div></div>';
+    return '<div class="info-row"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>';
   }
 
   function bindAbout(vn) {
@@ -1325,7 +1782,7 @@
     if (btn && desc) {
       btn.addEventListener('click', () => {
         const clamped = desc.classList.toggle('clamped');
-        btn.textContent = clamped ? '展开全部' : '收起';
+        btn.textContent = clamped ? t('common.expand') : t('common.collapse');
       });
     }
     screen.querySelectorAll('[data-spoiler]').forEach(sp => {
@@ -1334,7 +1791,7 @@
   }
 
   async function paintChars(vn, body) {
-    body.innerHTML = '<div class="loader"><span class="spin"></span>加载角色</div>';
+    body.innerHTML = '<div class="loader"><span class="spin"></span>' + esc(t('chars.loading')) + '</div>';
     try {
       const vaMap = new Map();
       (vn.va || []).forEach(va => { if (va.character) vaMap.set(va.character.id, va.staff && va.staff.name); });
@@ -1345,7 +1802,7 @@
       }, { ttl: TTL.detail });
       const list = data.results || [];
       if (!list.length) {
-        body.innerHTML = '<div class="empty"><div class="big">' + icon('user') + '</div><h3>暂无角色资料</h3></div>';
+        body.innerHTML = '<div class="empty"><div class="big">' + icon('user') + '</div><h3>' + esc(t('chars.empty')) + '</h3></div>';
         return;
       }
       const sexIcon = (sex) => {
@@ -1361,7 +1818,7 @@
         const nsfw = isNsfw(c.image);
         return '<div class="person" data-char="' + esc(c.id) + '">' +
           '<div class="ava' + (nsfw ? ' nsfw' : '') + '" data-cover>' +
-            (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : esc((c.name || '?').slice(0, 2))) +
+            (img ? '<img src="' + esc(img) + '" alt="" loading="eager">' : esc((c.name || '?').slice(0, 2))) +
           '</div>' +
           '<div class="p-main"><div class="p-name">' + esc(c.name) + ' <span style="color:var(--ink-3);font-weight:500">' + sexIcon(c.sex) + '</span></div>' +
           '<div class="p-sub">' + esc(c.original || '') + (va ? (c.original ? ' · ' : '') + 'CV ' + esc(va) : '') + '</div></div>' +
@@ -1377,7 +1834,7 @@
   function paintStaff(vn, body) {
     const staff = vn.staff || [];
     if (!staff.length) {
-      body.innerHTML = '<div class="empty"><div class="big">' + icon('user') + '</div><h3>暂无制作人员</h3></div>';
+      body.innerHTML = '<div class="empty"><div class="big">' + icon('user') + '</div><h3>' + esc(t('staff.empty')) + '</h3></div>';
       return;
     }
     const byRole = new Map();
@@ -1394,12 +1851,12 @@
       const shown = list.slice(0, 8);
       const rest = list.length - shown.length;
       return '<div class="section-head" style="padding:14px 0 8px"><div class="section-title" style="font-size:13px">' +
-        esc(ROLES[role] || role) + '<span class="muted" style="font-weight:600;font-size:11px">' + list.length + '</span></div></div>' +
+        esc(roleName(role)) + '<span class="muted" style="font-weight:600;font-size:11px">' + list.length + '</span></div></div>' +
         '<div class="people">' + shown.map(s =>
           '<div class="person"><div class="ava" style="font-size:13px">' + esc((s.name || '?').slice(0, 1)) + '</div>' +
           '<div class="p-main"><div class="p-name">' + esc(s.name) + '</div>' +
           (s.note ? '<div class="p-sub">' + esc(s.note) + '</div>' : '') + '</div></div>').join('') +
-        (rest > 0 ? '<div class="more-note">另有 ' + rest + ' 位</div>' : '') +
+        (rest > 0 ? '<div class="more-note">' + esc(t('staff.more', { n: rest })) + '</div>' : '') +
         '</div>';
     }).join('');
   }
@@ -1407,12 +1864,12 @@
   function paintShots(vn, body) {
     const shots = vn.screenshots || [];
     if (!shots.length) {
-      body.innerHTML = '<div class="empty"><div class="big">' + icon('image') + '</div><h3>暂无截图</h3></div>';
+      body.innerHTML = '<div class="empty"><div class="big">' + icon('image') + '</div><h3>' + esc(t('shots.empty')) + '</h3></div>';
       return;
     }
     body.innerHTML = '<div class="shots">' + shots.map((s, i) => {
       const nsfw = isNsfw(s) ? ' nsfw' : '';
-      return '<div class="shot' + nsfw + '" data-shot="' + i + '" data-cover><img src="' + esc(s.url) + '" loading="lazy" alt=""></div>';
+      return '<div class="shot' + nsfw + '" data-shot="' + i + '" data-cover><img src="' + esc(s.url) + '" loading="eager" alt=""></div>';
     }).join('') + '</div>';
     body.addEventListener('click', (e) => {
       const shot = e.target.closest('[data-shot]');
@@ -1425,23 +1882,23 @@
   function paintRels(vn, body) {
     const rels = vn.relations || [];
     if (!rels.length) {
-      body.innerHTML = '<div class="empty"><div class="big">' + icon('grid') + '</div><h3>没有关联作品</h3></div>';
+      body.innerHTML = '<div class="empty"><div class="big">' + icon('grid') + '</div><h3>' + esc(t('rels.empty')) + '</h3></div>';
       return;
     }
     body.innerHTML = '<div class="rel-grid">' + rels.map(r =>
       '<div class="rel" data-vn="' + esc(r.id) + '">' +
-        '<img src="' + esc((r.image && r.image.url) || '') + '" loading="lazy" alt="">' +
+        '<img src="' + esc((r.image && r.image.url) || '') + '" loading="eager" alt="">' +
         '<div class="r-main"><div class="r-title">' + esc(r.title) + '</div>' +
         '<div class="r-sub">' + esc(yearOf(r.released)) + '</div></div>' +
-        '<span class="rel-tag">' + esc(RELATIONS[r.relation] || r.relation) + '</span>' +
+        '<span class="rel-tag">' + esc(relName(r.relation)) + '</span>' +
       '</div>').join('') + '</div>';
   }
 
-  const MEDIA = { blr: '蓝光', mrt: '卡带', cas: '磁带', cd: 'CD', dc: '下载卡', dvd: 'DVD', flp: '软盘', gdr: 'GD-ROM', in: '下载', mem: '记忆卡', nod: '任天堂光盘', umd: 'UMD', otc: '其他' };
+  const MEDIA = { blr: 'Blu-ray', mrt: 'Cartridge', cas: 'Cassette', cd: 'CD', dc: 'Download card', dvd: 'DVD', flp: 'Floppy', gdr: 'GD-ROM', in: 'Download', mem: 'Memory card', nod: 'Nintendo optical disc', umd: 'UMD', otc: 'Other' };
   const REL_FIELDS = 'id,title,alttitle,released,platforms,languages{lang,latin,main,mtl,title},media{medium,qty},minage,resolution,voiced,uncensored,official,patch,freeware,gtin,catalog,engine,notes,producers{id,name,developer,publisher},images{url,sexual,violence},extlinks{url,label,name}';
 
   async function paintReleases(vn, body) {
-    body.innerHTML = '<div class="loader"><span class="spin"></span>加载发行版</div>';
+    body.innerHTML = '<div class="loader"><span class="spin"></span>' + esc(t('rel.loading')) + '</div>';
     try {
       const data = await apiCached('/release', {
         filters: ['vn', '=', ['id', '=', vn.id]],
@@ -1450,38 +1907,38 @@
       }, { ttl: TTL.detail });
       const list = data.results || [];
       if (!list.length) {
-        body.innerHTML = '<div class="empty"><div class="big">' + icon('calendar') + '</div><h3>暂无发行信息</h3></div>';
+        body.innerHTML = '<div class="empty"><div class="big">' + icon('calendar') + '</div><h3>' + esc(t('rel.empty')) + '</h3></div>';
         return;
       }
       body.innerHTML = list.map(rel => {
         const img = (rel.images && rel.images[0] && rel.images[0].url) || '';
-        const langs = (rel.languages || []).map(l => (LANGS[l.lang] || l.lang || '') + (l.mtl ? '（机翻）' : '')).filter(Boolean);
+        const langs = (rel.languages || []).map(l => langName(l.lang) + (l.mtl ? t('rel.mtl') : '')).filter(Boolean);
         const media = (rel.media || []).map(m => MEDIA[m.medium] || m.medium).filter(Boolean);
         const devs = (rel.producers || []).filter(p => p.developer && p.publisher).map(p => p.name);
         const pubs = (rel.producers || []).filter(p => p.publisher && !p.developer).map(p => p.name);
         const flags = [];
-        if (rel.official) flags.push('<span class="flag">官方</span>');
-        else flags.push('<span class="flag dim">非官方</span>');
-        if (rel.patch) flags.push('<span class="flag dim">补丁</span>');
-        if (rel.freeware) flags.push('<span class="flag dim">免费</span>');
-        if (rel.uncensored) flags.push('<span class="flag">无修正</span>');
-        if (rel.voiced) flags.push('<span class="flag">语音</span>');
+        if (rel.official) flags.push('<span class="flag">' + esc(t('rel.official')) + '</span>');
+        else flags.push('<span class="flag dim">' + esc(t('rel.unofficial')) + '</span>');
+        if (rel.patch) flags.push('<span class="flag dim">' + esc(t('rel.patch')) + '</span>');
+        if (rel.freeware) flags.push('<span class="flag dim">' + esc(t('rel.free')) + '</span>');
+        if (rel.uncensored) flags.push('<span class="flag">' + esc(t('rel.uncensored')) + '</span>');
+        if (rel.voiced) flags.push('<span class="flag">' + esc(t('rel.voiced')) + '</span>');
         if (rel.minage != null) flags.push('<span class="flag ' + (rel.minage >= 18 ? 'warn' : 'dim') + '">' +
-          (rel.minage === 0 ? '全年龄' : rel.minage + '+' ) + '</span>');
+          (rel.minage === 0 ? esc(t('rel.allages')) : rel.minage + '+' ) + '</span>');
         const metaBits = [];
-        if (langs.length) metaBits.push('语言：' + langs.join(' / '));
-        if (media.length) metaBits.push('介质：' + media.join(' / '));
+        if (langs.length) metaBits.push(t('rel.langs', { v: langs.join(' / ') }));
+        if (media.length) metaBits.push(t('rel.media', { v: media.join(' / ') }));
         if (rel.resolution) metaBits.push(rel.resolution);
-        if (rel.engine) metaBits.push('引擎：' + rel.engine);
+        if (rel.engine) metaBits.push(t('rel.engine', { v: rel.engine }));
         return '<div class="rel-item">' +
-          (img ? '<img class="rel-thumb" src="' + esc(img) + '" alt="" loading="lazy">' : '') +
+          (img ? '<img class="rel-thumb" src="' + esc(img) + '" alt="" loading="eager">' : '') +
           '<div class="rel-body">' +
             '<div class="rel-title">' + esc(rel.title) + '</div>' +
             '<div class="rel-sub">' + esc(dateCn(rel.released)) + ' · ' + esc(platformText(rel.platforms)) + '</div>' +
             '<div class="rel-flags">' + flags.join('') + '</div>' +
             (metaBits.length ? '<div class="rel-meta">' + metaBits.map(m => '<span>' + esc(m) + '</span>').join('') + '</div>' : '') +
-            ((devs.length || pubs.length) ? '<div class="rel-meta"><span>开发：' + esc(devs.join(' / ') || '—') + '</span>' +
-              (pubs.length ? '<span>发行：' + esc(pubs.join(' / ')) + '</span>' : '') + '</div>' : '') +
+            ((devs.length || pubs.length) ? '<div class="rel-meta"><span>' + esc(t('rel.dev', { v: devs.join(' / ') || '—' })) + '</span>' +
+              (pubs.length ? '<span>' + esc(t('rel.pub', { v: pubs.join(' / ') })) + '</span>' : '') + '</div>' : '') +
             (rel.notes ? '<div class="rel-meta" style="color:var(--ink-3);line-height:1.5">' + esc(rel.notes.slice(0, 160)) + '</div>' : '') +
           '</div>' +
         '</div>';
@@ -1519,10 +1976,10 @@
     const st = await ensureListState(vn);
     if (!btn.isConnected) return;
     if (st && st.inList) {
-      btn.innerHTML = icon('check') + (LIST_STATUS[st.status] ? LIST_STATUS[st.status].label : '已收藏');
+      btn.innerHTML = icon('check') + esc(LIST_STATUS[st.status] ? listStatusName(st.status) : t('lib.in_list'));
       btn.classList.add('primary');
     } else {
-      btn.innerHTML = icon('plus') + '加入收藏';
+      btn.innerHTML = icon('plus') + esc(t('detail.add_list'));
       btn.classList.remove('primary');
     }
   }
@@ -1536,7 +1993,7 @@
     const prev = listState.get(vn.id) || {};
     listState.set(vn.id, { inList: true, status, vote: prev.vote || null });
     invalidatePath('/ulist');
-    toast('已标记为「' + (LIST_STATUS[status] ? LIST_STATUS[status].label : status) + '」');
+    toast(t('list.marked', { name: LIST_STATUS[status] ? listStatusName(status) : status }));
     refreshFavUi(vn);
   }
 
@@ -1544,7 +2001,7 @@
     await api('/ulist/' + vn.id, null, { method: 'DELETE', token: state.token });
     listState.set(vn.id, { inList: false, status: 0, vote: null });
     invalidatePath('/ulist');
-    toast('已移出收藏');
+    toast(t('list.removed'));
     refreshFavUi(vn);
   }
 
@@ -1553,15 +2010,15 @@
     const prev = listState.get(vn.id) || {};
     listState.set(vn.id, { inList: true, status: prev.status || 0, vote: score * 10 });
     invalidatePath('/ulist');
-    toast('已评分 ' + score + ' 分');
+    toast(t('list.scored', { n: score }));
     refreshFavUi(vn);
   }
 
   function needLoginSheet(title) {
-    openSheet('<h2>' + esc(title) + '</h2><div class="s-sub">需要先连接 VNDB 账号</div>' +
-      '<p class="hint" style="text-align:left;margin-top:0">连接后可以同步收藏状态与评分，数据保存在你自己的账号里。</p>' +
-      '<div class="sheet-foot"><button class="btn" data-act="cancel">取消</button>' +
-      '<button class="btn primary" data-act="to-login">去登录</button></div>', (root) => {
+    openSheet('<h2>' + esc(title) + '</h2><div class="s-sub">' + esc(t('needlogin.only')) + '</div>' +
+      '<p class="hint" style="text-align:left;margin-top:0">' + esc(t('needlogin.desc')) + '</p>' +
+      '<div class="sheet-foot"><button class="btn" data-act="cancel">' + esc(t('common.cancel')) + '</button>' +
+      '<button class="btn primary" data-act="to-login">' + esc(t('needlogin.go')) + '</button></div>', (root) => {
       root.addEventListener('click', (e) => {
         const b = e.target.closest('button');
         if (!b) return;
@@ -1572,17 +2029,17 @@
   }
 
   function openListSheet(vn) {
-    if (!state.token) { needLoginSheet('加入收藏'); return; }
+    if (!state.token) { needLoginSheet(t('sheet.add_list')); return; }
     const cur = listState.get(vn.id) || { inList: false, status: 0 };
-    const statuses = [['在玩', 1], ['已完成', 2], ['搁置', 3], ['弃坑', 4], ['想玩', 5]];
+    const statuses = [1, 2, 3, 4, 5];
     let status = cur.status || 1;
-    openSheet('<h2>' + (cur.inList ? '收藏状态' : '加入收藏') + '</h2><div class="s-sub">' + esc(vn.title) + '</div>' +
-      '<div class="sheet-section"><h4>状态</h4><div class="opt-row" id="statusRow">' +
-      statuses.map(s => '<button class="opt' + (status === s[1] ? ' on' : '') + '" data-status="' + s[1] + '">' + s[0] + '</button>').join('') +
+    openSheet('<h2>' + esc(cur.inList ? t('sheet.status') : t('sheet.add_list')) + '</h2><div class="s-sub">' + esc(vn.title) + '</div>' +
+      '<div class="sheet-section"><h4>' + esc(t('sheet.label_status')) + '</h4><div class="opt-row" id="statusRow">' +
+      statuses.map(s => '<button class="opt' + (status === s ? ' on' : '') + '" data-status="' + s + '">' + esc(listStatusName(s)) + '</button>').join('') +
       '</div></div>' +
       '<div class="sheet-foot">' +
-        (cur.inList ? '<button class="btn" data-act="remove">移出收藏</button>' : '<button class="btn" data-act="cancel">取消</button>') +
-        '<button class="btn primary" data-act="save">保存</button></div>', (root) => {
+        (cur.inList ? '<button class="btn" data-act="remove">' + esc(t('sheet.remove')) + '</button>' : '<button class="btn" data-act="cancel">' + esc(t('common.cancel')) + '</button>') +
+        '<button class="btn primary" data-act="save">' + esc(t('common.save')) + '</button></div>', (root) => {
       root.addEventListener('click', async (e) => {
         const b = e.target.closest('button');
         if (!b) return;
@@ -1593,17 +2050,17 @@
         }
         if (b.dataset.act === 'cancel') { closeSheet(); return; }
         if (b.dataset.act === 'remove') {
-          b.disabled = true; b.textContent = '处理中…';
+          b.disabled = true; b.textContent = t('common.processing');
           try { await removeFromList(vn); closeSheet(); }
-          catch (err) { b.disabled = false; b.textContent = '移出收藏'; toast('失败：' + err.message); }
+          catch (err) { b.disabled = false; b.textContent = t('sheet.remove'); toast(t('common.failed_detail', { msg: err.message })); }
           return;
         }
         if (b.dataset.act === 'save') {
-          b.disabled = true; b.textContent = '保存中…';
+          b.disabled = true; b.textContent = t('common.saving');
           try { await saveListStatus(vn, status); closeSheet(); }
           catch (err) {
-            b.disabled = false; b.textContent = '保存';
-            toast(err.status === 401 ? '登录已失效，请重新连接' : '保存失败：' + err.message);
+            b.disabled = false; b.textContent = t('common.save');
+            toast(err.status === 401 ? t('common.login_expired') : t('common.save_failed', { msg: err.message }));
           }
         }
       });
@@ -1614,7 +2071,7 @@
     const el = $('#myLenPill');
     if (!el) return;
     const v = getMyLength(vn.id);
-    el.innerHTML = icon('clock') + (v ? '我的时长 ' + esc(myLengthText(v)) : '记录时长');
+    el.innerHTML = icon('clock') + esc(v ? t('detail.my_length', { v: myLengthText(v) }) : t('detail.log_length'));
   }
 
   function openMyLengthSheet(vn) {
@@ -1623,18 +2080,18 @@
     const m0 = cur % 60;
     const quick = [1, 2, 5, 10, 20, 30, 50, 80];
     openSheet(
-      '<h2>记录我的时长</h2><div class="s-sub">' + esc(vn.title) + '</div>' +
+      '<h2>' + esc(t('sheet.length_title')) + '</h2><div class="s-sub">' + esc(vn.title) + '</div>' +
       '<div class="len-inputs">' +
-        '<label>小时<input id="lenH" type="number" inputmode="numeric" min="0" max="999" value="' + h0 + '"></label>' +
-        '<label>分钟<input id="lenM" type="number" inputmode="numeric" min="0" max="59" value="' + m0 + '"></label>' +
+        '<label>' + esc(t('sheet.hours')) + '<input id="lenH" type="number" inputmode="numeric" min="0" max="999" value="' + h0 + '"></label>' +
+        '<label>' + esc(t('sheet.minutes')) + '<input id="lenM" type="number" inputmode="numeric" min="0" max="59" value="' + m0 + '"></label>' +
       '</div>' +
       '<div class="opt-row" style="margin-top:14px">' +
-        quick.map(q => '<button class="opt" data-quick="' + q + '">' + q + ' 小时</button>').join('') +
+        quick.map(q => '<button class="opt" data-quick="' + q + '">' + esc(t('sheet.hours_short', { n: q })) + '</button>').join('') +
       '</div>' +
-      '<div class="hint" style="text-align:left">只保存在这台设备，不会同步到 VNDB（官方 API 不提供时长写入）。</div>' +
+      '<div class="hint" style="text-align:left">' + esc(t('sheet.length_hint')) + '</div>' +
       '<div class="sheet-foot">' +
-        (cur ? '<button class="btn" data-act="len-clear">清除</button>' : '<button class="btn" data-act="cancel">取消</button>') +
-        '<button class="btn primary" data-act="len-save">保存</button>' +
+        (cur ? '<button class="btn" data-act="len-clear">' + esc(t('common.clear')) + '</button>' : '<button class="btn" data-act="cancel">' + esc(t('common.cancel')) + '</button>') +
+        '<button class="btn primary" data-act="len-save">' + esc(t('common.save')) + '</button>' +
       '</div>',
       (root) => {
         root.addEventListener('click', (e) => {
@@ -1650,7 +2107,7 @@
             setMyLength(vn.id, 0);
             updateMyLenPill(vn);
             closeSheet();
-            toast('已清除时长记录');
+            toast(t('length.cleared'));
             return;
           }
           if (b.dataset.act === 'len-save') {
@@ -1660,7 +2117,7 @@
             setMyLength(vn.id, total);
             updateMyLenPill(vn);
             closeSheet();
-            toast(total ? '已记录 ' + myLengthText(total) : '时长记录已清除');
+            toast(total ? t('length.saved', { v: myLengthText(total) }) : t('length.cleared'));
           }
         });
       }
@@ -1668,14 +2125,14 @@
   }
 
   function openVoteSheet(vn) {
-    if (!state.token) { needLoginSheet('给这部作品打分'); return; }
+    if (!state.token) { needLoginSheet(t('sheet.rate_title')); return; }
     const cur = listState.get(vn.id);
     const mine = cur && cur.vote ? cur.vote / 10 : 0;
-    openSheet('<h2>给这部作品打分</h2><div class="s-sub">' + esc(vn.title) +
-      (mine ? ' · 当前 ' + mine + ' 分' : '') + '</div>' +
+    openSheet('<h2>' + esc(t('sheet.rate_title')) + '</h2><div class="s-sub">' + esc(vn.title) +
+      (mine ? esc(t('sheet.rate_current', { n: mine })) : '') + '</div>' +
       '<div class="opt-row" style="margin-top:8px">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => '<button class="opt' + (mine === n ? ' on' : '') + '" data-score="' + n + '">' + n + '</button>').join('') +
-      '</div><div class="sheet-foot"><button class="btn" data-act="cancel">取消</button></div>', (root) => {
+      '</div><div class="sheet-foot"><button class="btn" data-act="cancel">' + esc(t('common.cancel')) + '</button></div>', (root) => {
       root.addEventListener('click', async (e) => {
         const b = e.target.closest('button');
         if (!b) return;
@@ -1684,7 +2141,7 @@
           const n = Number(b.dataset.score);
           root.querySelectorAll('[data-score]').forEach(x => x.classList.toggle('on', x === b));
           try { await submitVote(vn, n); closeSheet(); }
-          catch (err) { toast(err.status === 401 ? '登录已失效，请重新连接' : '提交失败：' + err.message); }
+          catch (err) { toast(err.status === 401 ? t('common.login_expired') : t('length.save_failed', { msg: err.message })); }
         }
       });
     });
@@ -1703,8 +2160,10 @@
 
   /* ---------------- 角色页 ---------------- */
   const CHAR_FIELDS = 'id,name,original,aliases,birthday,age,height,weight,bust,cup,waist,hips,blood_type,sex,gender,description,image{url,sexual,violence},traits{id,name,group_name,sexual,spoiler,lie},vns{id,title,released,role,spoiler,image{url,sexual}}';
-  const SEX_LABEL = { f: '女', m: '男', b: '双性', n: '未知' };
-  const VN_ROLE = { main: '主角', primary: '主要', side: '配角', appears: '客串' };
+  const SEX_KEYS = { f: 'sex.f', m: 'sex.m', b: 'sex.b', n: 'sex.n' };
+  const VN_ROLE_KEYS = { main: 'role.main', primary: 'role.primary', side: 'role.side', appears: 'role.appears' };
+  const sexLabel = (k) => (k && SEX_KEYS[k]) ? t(SEX_KEYS[k]) : (k || '');
+  const roleLabel = (k) => (k && VN_ROLE_KEYS[k]) ? t(VN_ROLE_KEYS[k]) : (k || '');
 
   async function renderCharacter(charId) {
     const runId = ++navSeq;
@@ -1718,7 +2177,7 @@
       }, { ttl: TTL.detail });
       if (runId !== navSeq) return;
       const c = (data.results || [])[0];
-      if (!c) { screen.innerHTML = errorCard(new Error('没有找到这个角色')); return; }
+      if (!c) { screen.innerHTML = errorCard(new Error(t('char.not_found'))); return; }
       paintCharacter(c);
     } catch (err) {
       if (runId !== navSeq) return;
@@ -1730,22 +2189,22 @@
     const img = c.image && c.image.url ? c.image.url : '';
     const nsfw = isNsfw(c.image);
     const measures = [];
-    if (c.age) measures.push(['年龄', c.age]);
+    if (c.age) measures.push([t('char.age'), c.age]);
     if (c.birthday && (c.birthday[0] || c.birthday[1])) {
-      const bd = [c.birthday[0] ? c.birthday[0] + ' 月' : '', c.birthday[1] ? c.birthday[1] + ' 日' : ''].filter(Boolean).join(' ');
-      measures.push(['生日', bd]);
+      const bd = [c.birthday[0] ? c.birthday[0] + t('char.month_suffix') : '', c.birthday[1] ? c.birthday[1] + t('char.day_suffix') : ''].filter(Boolean).join(curLang() === 'en' ? ' ' : '');
+      measures.push([t('char.birthday'), bd]);
     }
-    if (c.height) measures.push(['身高', c.height + ' cm']);
-    if (c.weight) measures.push(['体重', c.weight + ' kg']);
-    if (c.bust || c.waist || c.hips) measures.push(['三围', [c.bust, c.waist, c.hips].map(x => x || '—').join(' / ')]);
-    if (c.cup) measures.push(['罩杯', c.cup]);
-    if (c.blood_type) measures.push(['血型', String(c.blood_type).toUpperCase()]);
+    if (c.height) measures.push([t('char.height'), c.height + ' cm']);
+    if (c.weight) measures.push([t('char.weight'), c.weight + ' kg']);
+    if (c.bust || c.waist || c.hips) measures.push([t('char.size'), [c.bust, c.waist, c.hips].map(x => x || '—').join(' / ')]);
+    if (c.cup) measures.push([t('char.cup'), c.cup]);
+    if (c.blood_type) measures.push([t('char.blood'), String(c.blood_type).toUpperCase()]);
     const sex = (c.sex || [])[0];
 
     const traits = (c.traits || []).filter(t => !t.lie);
     const groups = new Map();
     traits.forEach(t => {
-      const g = t.group_name || '其他';
+      const g = t.group_name || t('char.other_group');
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g).push(t);
     });
@@ -1754,16 +2213,16 @@
     const traitHtml = groupsShown.map(g =>
       '<div class="trait-group"><h4>' + esc(g) + '</h4><div class="tags">' +
       groups.get(g).map(t => '<button class="tag' + (t.sexual ? ' ero' : '') + '" data-tag="' + esc(t.id) + '">' +
-        esc(t.name) + (t.spoiler ? '<b>剧透</b>' : '') + '</button>').join('') +
+        esc(t.name) + (t.spoiler ? '<b>' + esc(t('char.spoiler')) + '</b>' : '') + '</button>').join('') +
       '</div></div>').join('');
 
     const vns = (c.vns || []).slice().sort((a, b) => String(b.released || '').localeCompare(String(a.released || '')));
-    const vnHtml = vns.length ? '<div class="tag-block"><h4>出演作品 · ' + vns.length + '</h4><div class="rel-grid">' +
+    const vnHtml = vns.length ? '<div class="tag-block"><h4>' + esc(t('char.vns', { n: vns.length })) + '</h4><div class="rel-grid">' +
       vns.map(v => '<div class="rel" data-vn="' + esc(v.id) + '">' +
-        '<img src="' + esc((v.image && v.image.url) || '') + '" loading="lazy" alt="">' +
+        '<img src="' + esc((v.image && v.image.url) || '') + '" loading="eager" alt="">' +
         '<div class="r-main"><div class="r-title">' + esc(v.title) + '</div>' +
         '<div class="r-sub">' + esc(yearOf(v.released)) + '</div></div>' +
-        (v.role ? '<span class="rel-tag">' + esc(VN_ROLE[v.role] || v.role) + '</span>' : '') +
+        (v.role ? '<span class="rel-tag">' + esc(roleLabel(v.role)) + '</span>' : '') +
         '</div>').join('') + '</div></div>' : '';
 
     screen.innerHTML = '<div class="char-page">' +
@@ -1778,9 +2237,9 @@
             '<h1 class="d-title" style="font-size:22px">' + esc(c.name) + '</h1>' +
             (c.original ? '<div class="d-alt">' + esc(c.original) + '</div>' : '') +
             '<div class="d-pills" style="margin-top:9px">' +
-              (sex ? '<span class="pill hi">' + esc(SEX_LABEL[sex] || sex) + '</span>' : '') +
-              (vns.length ? '<span class="pill ghost">' + vns.length + ' 部作品</span>' : '') +
-              (traits.length ? '<span class="pill ghost">' + traits.length + ' 个属性</span>' : '') +
+              (sex ? '<span class="pill hi">' + esc(sexLabel(sex)) + '</span>' : '') +
+              (vns.length ? '<span class="pill ghost">' + esc(t('char.n_vns', { n: vns.length })) + '</span>' : '') +
+              (traits.length ? '<span class="pill ghost">' + esc(t('char.n_traits', { n: traits.length })) + '</span>' : '') +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1789,11 +2248,11 @@
       '</div>' +
       '<div class="d-body">' +
         (c.description ? '<div class="desc clamped" id="cdesc" style="margin-top:6px">' + formatDesc(c.description) + '</div>' +
-          '<button class="more-btn" data-act="more-cdesc">展开全部</button>' : '<div class="desc muted" style="margin-top:6px">暂无简介。</div>') +
-        (traitHtml ? '<div class="tag-block"><h4>属性 · ' + traits.length + '</h4></div>' + traitHtml +
-          (groupsAll.length > groupsShown.length ? '<div class="more-note">还有 ' + (groupsAll.length - groupsShown.length) + ' 组属性未展示</div>' : '') : '') +
+          '<button class="more-btn" data-act="more-cdesc">' + esc(t('common.expand')) + '</button>' : '<div class="desc muted" style="margin-top:6px">' + esc(t('common.none_desc')) + '</div>') +
+        (traitHtml ? '<div class="tag-block"><h4>' + esc(t('char.traits', { n: traits.length })) + '</h4></div>' + traitHtml +
+          (groupsAll.length > groupsShown.length ? '<div class="more-note">' + esc(t('char.traits_hidden', { n: groupsAll.length - groupsShown.length })) + '</div>' : '') : '') +
         vnHtml +
-        ((c.aliases || []).length ? '<div class="tag-block"><h4>别名</h4><div class="tags">' +
+        ((c.aliases || []).length ? '<div class="tag-block"><h4>' + esc(t('char.aliases')) + '</h4><div class="tags">' +
           c.aliases.slice(0, 8).map(a => '<span class="tag">' + esc(a) + '</span>').join('') + '</div></div>' : '') +
       '</div>' +
     '</div>';
@@ -1807,7 +2266,7 @@
       if (act.dataset.act === 'more-cdesc') {
         const d = $('#cdesc');
         const clamped = d.classList.toggle('clamped');
-        act.textContent = clamped ? '展开全部' : '收起';
+        act.textContent = clamped ? t('common.expand') : t('common.collapse');
       }
     });
   }
@@ -1824,7 +2283,7 @@
       const data = await apiCached('/tag', { filters: ['id', '=', tagId], results: 1, fields: 'id,name,aliases,description,category,vn_count' }, { ttl: TTL.long });
       if (runId !== navSeq) return;
       const tag = (data.results || [])[0];
-      if (!tag) { screen.innerHTML = errorCard(new Error('没有找到这个标签')); return; }
+      if (!tag) { screen.innerHTML = errorCard(new Error(t('tag.not_found'))); return; }
       tagState.id = tagId;
       tagState.tag = tag;
       tagState.items = [];
@@ -1839,22 +2298,22 @@
   }
 
   function paintTag() {
-    const t = tagState.tag;
-    const cat = { cont: '内容', ero: '性内容', tech: '技术' }[t.category] || '标签';
+    const tg = tagState.tag;
+    const cat = t({ cont: 'cat.cont', ero: 'cat.ero', tech: 'cat.tech' }[tg.category] || 'cat.tag');
     screen.innerHTML = '<div class="tag-page">' +
       '<div class="tag-hero"><div class="d-top" style="padding-top:14px">' +
         '<button class="icon-btn" data-act="back">' + icon('arrowL') + '</button>' +
         '<button class="icon-btn" data-act="open-tag-vndb">' + icon('link') + '</button></div>' +
-        '<h1 class="tag-title">' + esc(t.name) + '</h1>' +
-        '<div class="d-pills" style="margin-top:8px"><span class="pill hi">' + cat + '</span>' +
-          '<span class="pill ghost">' + (t.vn_count || 0) + ' 部作品</span></div>' +
-        (t.description ? '<div class="tag-desc clamped" id="tdesc" style="margin-top:12px">' + formatDesc(t.description) + '</div>' +
-          '<button class="more-btn" data-act="more-tdesc">展开</button>' : '') +
-        (t.aliases && t.aliases.length ? '<div style="margin-top:10px;font-size:11.5px;color:var(--ink-3)">别名：' + esc(t.aliases.slice(0, 5).join(' / ')) + '</div>' : '') +
+        '<h1 class="tag-title">' + esc(tg.name) + '</h1>' +
+        '<div class="d-pills" style="margin-top:8px"><span class="pill hi">' + esc(cat) + '</span>' +
+          '<span class="pill ghost">' + esc(t('tag.n_vns', { n: tg.vn_count || 0 })) + '</span></div>' +
+        (tg.description ? '<div class="tag-desc clamped" id="tdesc" style="margin-top:12px">' + formatDesc(tg.description) + '</div>' +
+          '<button class="more-btn" data-act="more-tdesc">' + esc(t('common.expand')) + '</button>' : '') +
+        (tg.aliases && tg.aliases.length ? '<div style="margin-top:10px;font-size:11.5px;color:var(--ink-3)">' + esc(t('tag.aliases')) + esc(tg.aliases.slice(0, 5).join(' / ')) + '</div>' : '') +
       '</div>' +
-      '<div class="section-head" style="padding-top:10px"><div class="section-title"><span class="dot"></span>按评分排序</div></div>' +
+      '<div class="section-head" style="padding-top:10px"><div class="section-title"><span class="dot"></span>' + esc(t('tag.sort_by_rating')) + '</div></div>' +
       '<div class="grid" id="tagGrid">' + tagState.items.map(v => cardHtml(v)).join('') + '</div>' +
-      '<div class="loader" id="tagLoader" hidden><span class="spin"></span>加载中</div>' +
+      '<div class="loader" id="tagLoader" hidden><span class="spin"></span>' + esc(t('common.loading')) + '</div>' +
       '<div id="sentinel" style="height:1px"></div>' +
       '</div>';
 
@@ -1862,11 +2321,11 @@
       const act = e.target.closest('[data-act]');
       if (!act) return;
       if (act.dataset.act === 'back') back();
-      if (act.dataset.act === 'open-tag-vndb') openExternal('https://vndb.org/' + t.id);
+      if (act.dataset.act === 'open-tag-vndb') openExternal('https://vndb.org/' + tagState.tag.id);
       if (act.dataset.act === 'more-tdesc') {
         const d = $('#tdesc');
         const clamped = d.classList.toggle('clamped');
-        act.textContent = clamped ? '展开' : '收起';
+        act.textContent = clamped ? t('common.expand') : t('common.collapse');
       }
     });
   }
@@ -1889,7 +2348,7 @@
       if (tagState.more) observeSentinel(() => loadTagMore());
     } catch (e) {
       const grid = $('#tagGrid');
-      if (grid) grid.innerHTML = '<div class="empty"><h3>加载失败</h3><p>' + esc(e.message) + '</p></div>';
+      if (grid) grid.innerHTML = '<div class="empty"><h3>' + esc(t('common.failed')) + '</h3><p>' + esc(e.message) + '</p></div>';
     }
   }
 
@@ -1914,28 +2373,31 @@
   }
 
   /* ---------------- library ---------------- */
-  const libState = { label: 0, items: [], page: 1, more: true, loading: false, labels: [], sort: 'added', reverse: true, sortName: '最近添加' };
+  const libState = { label: 0, items: [], page: 1, more: true, loading: false, labels: [], sort: 'added', reverse: true };
   const LIB_SORTS = [
-    ['added', true, '最近添加'],
-    ['lastmod', true, '最近修改'],
-    ['vote', true, '我的评分'],
-    ['rating', true, '作品评分'],
-    ['released', true, '发售日'],
-    ['title', false, '标题'],
+    ['added', true, 'sort.added'],
+    ['lastmod', true, 'sort.lastmod'],
+    ['vote', true, 'sort.myvote'],
+    ['rating', true, 'sort.rating'],
+    ['released', true, 'sort.released'],
+    ['title', false, 'sort.title'],
   ];
+  const libSortName = () => {
+    const hit = LIB_SORTS.find(s => s[0] === libState.sort);
+    return t(hit ? hit[2] : 'sort.added');
+  };
 
   function openLibSortSheet() {
-    openSheet('<h2>排序</h2><div class="s-sub">收藏列表的排列方式</div>' +
+    openSheet('<h2>' + esc(t('lib.sort_title')) + '</h2><div class="s-sub">' + esc(t('lib.sort_sub')) + '</div>' +
       '<div class="opt-row" style="margin-top:8px">' +
       LIB_SORTS.map(s => '<button class="opt' + (libState.sort === s[0] ? ' on' : '') +
-        '" data-sort-key="' + s[0] + '" data-sort-rev="' + s[1] + '">' + s[2] + '</button>').join('') +
+        '" data-sort-key="' + s[0] + '" data-sort-rev="' + s[1] + '">' + esc(t(s[2])) + '</button>').join('') +
       '</div>', (root) => {
         root.addEventListener('click', (e) => {
           const b = e.target.closest('[data-sort-key]');
           if (!b) return;
           libState.sort = b.dataset.sortKey;
           libState.reverse = b.dataset.sortRev === 'true';
-          libState.sortName = b.textContent.trim();
           closeSheet();
           libState.page = 1;
           loadLibraryItems(navSeq, true);
@@ -1964,7 +2426,7 @@
         state.token = '';
         state.user = null;
         try { localStorage.removeItem('vn.token'); } catch (e) {}
-        paintLogin('Token 无效或已过期，请重新输入。');
+        paintLogin(t('login.token_invalid'));
       } else {
         screen.innerHTML = errorCard(err);
       }
@@ -1973,26 +2435,25 @@
 
   function paintLogin(error) {
     screen.innerHTML =
-      '<div class="page-head"><div><h1 class="page-title">收藏</h1><div class="page-sub">与你的 VNDB 列表同步</div></div></div>' +
+      '<div class="page-head"><div><h1 class="page-title">' + esc(t('nav.library')) + '</h1><div class="page-sub">' + esc(t('lib.sync_sub')) + '</div></div></div>' +
       '<div class="login-card">' +
         '<div class="lock">' + icon('lock') + '</div>' +
-        '<h2>连接 VNDB 账号</h2>' +
-        '<p>粘贴你的 API Token，即可查看收藏、评分与游玩状态。<br>Token 只保存在本机浏览器。</p>' +
+        '<h2>' + esc(t('login.title')) + '</h2>' +
+        '<p>' + t('login.desc') + '</p>' +
         (error ? '<p style="color:#C2577B">' + esc(error) + '</p>' : '') +
         '<div class="field">' + icon('shield') +
           '<input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxxx-xxxxx-…">' +
         '</div>' +
-        '<button class="btn primary" data-act="login">连接</button>' +
-        '<div class="hint">在 VNDB「我的资料 → Applications」里创建 Token<br>' +
-        '<a href="https://vndb.org/u/tokens" target="_blank" rel="noopener noreferrer">打开 vndb.org/u/tokens</a></div>' +
+        '<button class="btn primary" data-act="login">' + esc(t('login.btn')) + '</button>' +
+        '<div class="hint">' + t('login.hint') + '</div>' +
       '</div>';
 
     const input = $('#tokenInput');
     $('[data-act="login"]').addEventListener('click', async () => {
       const token = input.value.trim();
-      if (!token) { toast('请先填写 Token'); return; }
+      if (!token) { toast(t('login.need_token')); return; }
       const btn = $('[data-act="login"]');
-      btn.textContent = '连接中…';
+      btn.textContent = t('login.connecting');
       btn.disabled = true;
       try {
         const user = await api('/authinfo', null, { token });
@@ -2000,12 +2461,12 @@
         state.user = user;
         listState.clear();
         try { localStorage.setItem('vn.token', token); } catch (e) {}
-        toast('已连接：' + user.username);
+        toast(t('login.ok', { name: user.username }));
         renderLibrary();
       } catch (err) {
-        btn.textContent = '连接';
+        btn.textContent = t('login.btn');
         btn.disabled = false;
-        toast(err.status === 401 ? 'Token 无效' : '连接失败：' + err.message);
+        toast(err.status === 401 ? t('login.invalid') : t('login.failed', { msg: err.message }));
       }
     });
     if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('[data-act="login"]').click(); });
@@ -2045,14 +2506,14 @@
       const v = it.vn || { id: it.id, title: it.id };
       const st = (it.labels || []).map(l => l.id).find(id => LIST_STATUS[id]);
       const stCls = st ? LIST_STATUS[st].cls : '';
-      const stName = st ? LIST_STATUS[st].label : '';
+      const stName = st ? esc(t(LIST_STATUS[st].label)) : '';
       const vote = it.vote ? (it.vote / 10).toFixed(1) : '';
       const land = isLand(v.image);
       return '<article class="card" data-vn="' + esc(it.id) + '">' +
         '<div class="cover' + (land ? ' land' : '') + '" data-cover>' +
           '<div class="sk ph"></div>' +
-          (v.image && v.image.url ? (land ? '<img class="bgfill" loading="lazy" src="' + esc(v.image.url) + '" alt="" aria-hidden="true">' : '') +
-            '<img class="fade" loading="lazy" src="' + esc(v.image.url) + '" alt="">' : '') +
+          (v.image && v.image.url ? (land ? '<img class="bgfill" loading="eager" src="' + esc(v.image.url) + '" alt="" aria-hidden="true">' : '') +
+            '<img class="fade" loading="eager" src="' + esc(v.image.url) + '" alt="">' : '') +
           (st ? '<span class="status-dot ' + stCls + '">' + stName + '</span>' : '') +
           (vote ? '<span class="vote-badge">' + vote + '</span>' : '') +
         '</div>' +
@@ -2064,29 +2525,29 @@
     const uid = state.user ? state.user.id : '';
     const counts = new Map();
     libState.labels.forEach(l => counts.set(l.id, l.count || 0));
-    const statusRow = [[0, '全部'], [1, '在玩'], [2, '已完成'], [3, '搁置'], [4, '弃坑'], [5, '想玩'], [7, '已评分']];
+    const statusRow = [[0, t('lib.all')], [1, t('lib.stat_playing')], [2, t('lib.stat_finished')], [3, t('lib.paused')], [4, t('lib.dropped')], [5, t('lib.stat_planned')], [7, t('lib.stat_voted')]];
 
     screen.innerHTML =
       '<div class="user-head">' +
         '<div class="avatar">' + esc(String(state.user.username || 'U').slice(0, 1).toUpperCase()) + '</div>' +
         '<div><div class="u-name">' + esc(state.user.username) + '</div>' +
-        '<div class="u-sub">已连接 VNDB · ' + esc(uid) + '</div></div>' +
-        '<div class="u-act"><button class="icon-btn" data-act="logout" aria-label="退出登录">' + icon('x') + '</button></div>' +
+        '<div class="u-sub">' + esc(t('lib.connected', { id: uid })) + '</div></div>' +
+        '<div class="u-act"><button class="icon-btn" data-act="logout" aria-label="' + esc(t('lib.logout')) + '">' + icon('x') + '</button></div>' +
       '</div>' +
       '<div class="stat-row">' +
-        '<div class="stat"><div class="n">' + (counts.get(1) || 0) + '</div><div class="l">在玩</div></div>' +
-        '<div class="stat"><div class="n">' + (counts.get(2) || 0) + '</div><div class="l">已完成</div></div>' +
-        '<div class="stat"><div class="n">' + (counts.get(5) || 0) + '</div><div class="l">想玩</div></div>' +
-        '<div class="stat"><div class="n">' + (counts.get(7) || 0) + '</div><div class="l">已评分</div></div>' +
+        '<div class="stat"><div class="n">' + (counts.get(1) || 0) + '</div><div class="l">' + esc(t('lib.stat_playing')) + '</div></div>' +
+        '<div class="stat"><div class="n">' + (counts.get(2) || 0) + '</div><div class="l">' + esc(t('lib.stat_finished')) + '</div></div>' +
+        '<div class="stat"><div class="n">' + (counts.get(5) || 0) + '</div><div class="l">' + esc(t('lib.stat_planned')) + '</div></div>' +
+        '<div class="stat"><div class="n">' + (counts.get(7) || 0) + '</div><div class="l">' + esc(t('lib.stat_voted')) + '</div></div>' +
       '</div>' +
       '<div class="chips" id="libChips" style="padding-top:14px">' +
         statusRow.map(s => '<button class="chip' + (libState.label === s[0] ? ' is-on' : '') + '" data-label="' + s[0] + '">' + s[1] + '</button>').join('') +
       '</div>' +
       '<div class="sort-row" id="libSort"><button class="sort-btn" data-act="lib-sort">' + icon('sliders') +
-        '排序：' + esc(libState.sortName) + '</button></div>' +
+        esc(t('lib.sort_btn', { name: libSortName() })) + '</button></div>' +
       '<div id="libGrid" class="grid">' + libraryCards(libState.items) + '</div>' +
       '<div id="libBody"></div>' +
-      '<div class="loader" id="libLoader" hidden><span class="spin"></span>加载中</div>' +
+      '<div class="loader" id="libLoader" hidden><span class="spin"></span>' + esc(t('common.loading')) + '</div>' +
       '<div id="sentinel" style="height:1px"></div>';
 
     $('#libChips').addEventListener('click', (e) => {
@@ -2110,7 +2571,7 @@
       libState.items = [];
       libState.labels = [];
       paintLogin();
-      toast('已退出登录');
+      toast(t('lib.logged_out'));
     });
 
     if (libState.more) observeSentinel(loadLibraryMore);
@@ -2136,7 +2597,7 @@
       if (grid) grid.insertAdjacentHTML('beforeend', libraryCards(data.results || []));
     } catch (e) {
       libState.page--;
-      toast('加载更多失败');
+      toast(t('common.more_failed'));
     } finally {
       libState.loading = false;
       const l = $('#libLoader');
@@ -2149,57 +2610,61 @@
     appEl.classList.remove('is-detail');
     const s = state.settings;
     screen.innerHTML = '<div id="setRoot">' +
-      '<div class="page-head"><div><h1 class="page-title">我的</h1><div class="page-sub">外观、内容与账号</div></div></div>' +
+      '<div class="page-head"><div><h1 class="page-title">' + esc(t('me.title')) + '</h1><div class="page-sub">' + esc(t('me.sub')) + '</div></div></div>' +
 
-      '<div class="set-group"><h3>外观</h3><div class="set-card">' +
-        '<div class="set-row"><div class="set-ico">' + icon('moon') + '</div><div class="set-main"><div class="set-name">主题</div>' +
-        '<div class="set-desc">默认是 VNDB 的深蓝配色</div></div>' +
+      '<div class="set-group"><h3>' + esc(t('set.appearance')) + '</h3><div class="set-card">' +
+        '<div class="set-row" data-act="pick-locale"><div class="set-ico">' + icon('grid') + '</div>' +
+        '<div class="set-main"><div class="set-name">' + esc(t('set.language')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.language_desc')) + '</div></div>' +
+        '<div class="set-right"><span class="set-val">' + esc(t('set.lang.' + localeKey())) + '</span>' + icon('chevR') + '</div></div>' +
+        '<div class="set-row"><div class="set-ico">' + icon('moon') + '</div><div class="set-main"><div class="set-name">' + esc(t('set.theme')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.theme_desc')) + '</div></div>' +
         '<div class="seg" id="themeSeg">' +
-          [['dark', '深蓝'], ['light', '浅色'], ['system', '跟随']].map(t =>
-            '<button class="' + (s.theme === t[0] ? 'on' : '') + '" data-theme="' + t[0] + '">' + t[1] + '</button>').join('') +
+          ['dark', 'light', 'system'].map(k =>
+            '<button class="' + (s.theme === k ? 'on' : '') + '" data-theme="' + k + '">' + esc(t('set.theme.' + k)) + '</button>').join('') +
         '</div></div>' +
         '<div class="set-row" data-act="pick-title-lang"><div class="set-ico">' + icon('tag') + '</div>' +
-        '<div class="set-main"><div class="set-name">标题语言</div>' +
-        '<div class="set-desc">详情与列表优先显示「' + esc(TITLE_LANG[s.titleLang] || TITLE_LANG.auto) + '」</div></div>' +
+        '<div class="set-main"><div class="set-name">' + esc(t('set.title_lang')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.title_lang_desc', { name: titleLangName(s.titleLang) })) + '</div></div>' +
         '<div class="set-right">' + icon('chevR') + '</div></div>' +
       '</div></div>' +
 
-      '<div class="set-group"><h3>内容</h3><div class="set-card">' +
-        '<div class="set-row"><div class="set-ico">' + icon('shield') + '</div><div class="set-main"><div class="set-name">成人内容遮罩</div>' +
-        '<div class="set-desc">封面包含露骨内容时默认模糊，点击可显示</div></div>' +
-        '<button class="switch' + (s.blurAdult ? ' on' : '') + '" id="blurSwitch" aria-label="成人内容遮罩"></button></div>' +
-        '<div class="set-row"><div class="set-ico">' + icon('image') + '</div><div class="set-main"><div class="set-name">图片质量</div>' +
-        '<div class="set-desc">省流模式优先加载缩略图</div></div>' +
+      '<div class="set-group"><h3>' + esc(t('set.content')) + '</h3><div class="set-card">' +
+        '<div class="set-row"><div class="set-ico">' + icon('shield') + '</div><div class="set-main"><div class="set-name">' + esc(t('set.blur')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.blur_desc')) + '</div></div>' +
+        '<button class="switch' + (s.blurAdult ? ' on' : '') + '" id="blurSwitch" aria-label="' + esc(t('set.blur')) + '"></button></div>' +
+        '<div class="set-row"><div class="set-ico">' + icon('image') + '</div><div class="set-main"><div class="set-name">' + esc(t('set.quality')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.quality_desc')) + '</div></div>' +
         '<div class="seg" id="qualitySeg">' +
-          [['high', '高清'], ['low', '省流']].map(q =>
-            '<button class="' + (s.quality === q[0] ? 'on' : '') + '" data-quality="' + q[0] + '">' + q[1] + '</button>').join('') +
+          ['high', 'low'].map(k =>
+            '<button class="' + (s.quality === k ? 'on' : '') + '" data-quality="' + k + '">' + esc(t('set.quality.' + k)) + '</button>').join('') +
         '</div></div>' +
       '</div></div>' +
 
-      '<div class="set-group"><h3>账号</h3><div class="set-card">' +
+      '<div class="set-group"><h3>' + esc(t('set.account')) + '</h3><div class="set-card">' +
         '<div class="set-row"><div class="set-ico">' + icon('user') + '</div><div class="set-main">' +
-          '<div class="set-name">' + (state.user ? esc(state.user.username) : '未登录') + '</div>' +
-          '<div class="set-desc">' + (state.user ? 'VNDB 账号已连接' : '登录后可同步收藏与评分') + '</div></div>' +
+          '<div class="set-name">' + (state.user ? esc(state.user.username) : esc(t('set.not_logged_in'))) + '</div>' +
+          '<div class="set-desc">' + esc(state.user ? t('set.connected') : t('set.login_desc')) + '</div></div>' +
           '<div class="set-right">' + (state.user
-            ? '<button class="pill" data-act="logout">退出</button>'
-            : '<button class="pill" data-act="go-login">登录</button>') + '</div>' +
+            ? '<button class="pill" data-act="logout">' + esc(t('set.logout')) + '</button>'
+            : '<button class="pill" data-act="go-login">' + esc(t('set.login')) + '</button>') + '</div>' +
         '</div>' +
       '</div></div>' +
 
-      '<div class="set-group"><h3>数据</h3><div class="set-card">' +
-        '<div class="set-row"><div class="set-ico">' + icon('grid') + '</div><div class="set-main"><div class="set-name">离线缓存</div>' +
+      '<div class="set-group"><h3>' + esc(t('set.data')) + '</h3><div class="set-card">' +
+        '<div class="set-row"><div class="set-ico">' + icon('grid') + '</div><div class="set-main"><div class="set-name">' + esc(t('set.cache')) + '</div>' +
         '<div class="set-desc">' + esc(cacheDesc()) + '</div></div>' +
-        '<button class="pill" data-act="clear-cache">清除</button></div>' +
-        '<div class="set-row"><div class="set-ico">' + icon('trash') + '</div><div class="set-main"><div class="set-name">清除本地数据</div>' +
-        '<div class="set-desc">浏览记录、搜索历史与设置</div></div>' +
-        '<button class="pill" data-act="clear-data">清除</button></div>' +
+        '<button class="pill" data-act="clear-cache">' + esc(t('common.clear')) + '</button></div>' +
+        '<div class="set-row"><div class="set-ico">' + icon('trash') + '</div><div class="set-main"><div class="set-name">' + esc(t('set.clear_local')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.clear_local_desc')) + '</div></div>' +
+        '<button class="pill" data-act="clear-data">' + esc(t('common.clear')) + '</button></div>' +
       '</div></div>' +
 
-      '<div class="set-group"><h3>关于</h3><div class="set-card">' +
-        '<div class="set-row"><div class="set-ico">' + icon('tag') + '</div><div class="set-main"><div class="set-name">Shiori v0.1 · b113</div>' +
-        '<div class="set-desc">数据来自 VNDB Kana API · 原型仅演示界面与交互</div></div></div>' +
-        '<div class="set-row" data-act="open-vndb"><div class="set-ico">' + icon('link') + '</div><div class="set-main"><div class="set-name">VNDB 官网</div>' +
-        '<div class="set-desc">非官方应用，数据版权归 VNDB 及贡献者</div></div>' +
+      '<div class="set-group"><h3>' + esc(t('set.about')) + '</h3><div class="set-card">' +
+        '<div class="set-row"><div class="set-ico">' + icon('tag') + '</div><div class="set-main"><div class="set-name">' + esc(BUILD_TAG) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.about_desc')) + '</div></div></div>' +
+        '<div class="set-row" data-act="open-vndb"><div class="set-ico">' + icon('link') + '</div><div class="set-main"><div class="set-name">' + esc(t('set.vndb_site')) + '</div>' +
+        '<div class="set-desc">' + esc(t('set.vndb_site_desc')) + '</div></div>' +
         '<div class="set-right">' + icon('chevR') + '</div></div>' +
       '</div></div>' +
       '<div style="text-align:center;padding:26px 0 10px;font-size:11px;color:var(--ink-3)">Made for visual novel lovers</div>' +
@@ -2229,17 +2694,18 @@
       const b = e.target.closest('[data-act]');
       if (!b) return;
       if (b.dataset.act === 'go-login') go('library');
+      if (b.dataset.act === 'pick-locale') openLocaleSheet();
       if (b.dataset.act === 'pick-title-lang') openTitleLangSheet();
       if (b.dataset.act === 'open-vndb') openExternal('https://vndb.org');
       if (b.dataset.act === 'logout') {
         state.token = ''; state.user = null; listState.clear();
         try { localStorage.removeItem('vn.token'); } catch (err) {}
-        toast('已退出登录');
+        toast(t('lib.logged_out'));
         renderSettings();
       }
       if (b.dataset.act === 'clear-cache') {
         clearApiCache();
-        toast('离线缓存已清除');
+        toast(t('set.cache_cleared'));
         renderSettings();
       }
       if (b.dataset.act === 'clear-data') {
@@ -2251,17 +2717,17 @@
         clearApiCache();
         state.recent = [];
         state.lastSearches = [];
-        toast('本地数据已清除');
+        toast(t('set.data_cleared'));
       }
     });
   }
 
   function openTitleLangSheet() {
-    const keys = Object.keys(TITLE_LANG);
-    openSheet('<h2>标题语言</h2><div class="s-sub">详情页主标题、章节列表用哪种语言</div>' +
+    const keys = Object.keys(TITLE_LANG_KEYS);
+    openSheet('<h2>' + esc(t('set.title_lang')) + '</h2><div class="s-sub">' + esc(t('title.long_sub')) + '</div>' +
       '<div class="opt-row" style="margin-top:6px">' +
       keys.map(k => '<button class="opt' + (state.settings.titleLang === k ? ' on' : '') +
-        '" data-set-lang="' + k + '">' + TITLE_LANG[k] + '</button>').join('') +
+        '" data-set-lang="' + k + '">' + esc(titleLangName(k)) + '</button>').join('') +
       '</div>', (root) => {
         root.addEventListener('click', (e) => {
           const b = e.target.closest('[data-set-lang]');
@@ -2269,16 +2735,38 @@
           state.settings.titleLang = b.dataset.setLang;
           saveJSON('vn.settings', state.settings);
           closeSheet();
-          toast('标题语言：' + TITLE_LANG[b.dataset.setLang]);
+          toast(t('title.set', { name: titleLangName(b.dataset.setLang) }));
           renderSettings();
+        });
+      });
+  }
+
+  const LOCALES = ['system', 'zh', 'en'];
+  const localeKey = () => (LOCALES.indexOf(state.settings.locale) >= 0 ? state.settings.locale : 'system');
+
+  function openLocaleSheet() {
+    openSheet('<h2>' + esc(t('set.lang_sheet_title')) + '</h2><div class="s-sub">' + esc(t('set.lang_sheet_sub')) + '</div>' +
+      '<div class="opt-row" style="margin-top:6px">' +
+      LOCALES.map(k => '<button class="opt' + (localeKey() === k ? ' on' : '') +
+        '" data-set-locale="' + k + '">' + esc(t('set.lang.' + k)) + '</button>').join('') +
+      '</div>', (root) => {
+        root.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-set-locale]');
+          if (!b) return;
+          state.settings.locale = b.dataset.setLocale;
+          saveJSON('vn.settings', state.settings);
+          closeSheet();
+          applyI18n();
+          renderSettings();
+          toast(t('set.lang_set', { name: t('set.lang.' + b.dataset.setLocale) }));
         });
       });
   }
 
   function cacheDesc() {
     const s = cacheStats();
-    if (!s.count) return '暂无缓存，浏览后自动保存';
-    return s.count + ' 条 · ' + Math.max(1, Math.round(s.bytes / 1024)) + ' KB';
+    if (!s.count) return t('set.cache_none');
+    return t('set.cache_fmt', { n: s.count, kb: Math.max(1, Math.round(s.bytes / 1024)) });
   }
 
   function applyTheme() {
@@ -2329,6 +2817,18 @@
     } else {
       location.hash = '#/home';
     }
+  }
+
+  function applyI18n() {
+    try { document.documentElement.lang = curLang() === 'en' ? 'en' : 'zh-CN'; } catch (e) {}
+    const keys = { home: 'nav.home', calendar: 'nav.calendar', library: 'nav.library', settings: 'nav.me' };
+    $$('.tab', tabbar).forEach(el => {
+      const label = el.querySelector('.tab-label');
+      const txt = t(keys[el.dataset.tab] || 'nav.home');
+      if (label) label.textContent = txt;
+      el.setAttribute('aria-label', txt);
+    });
+    try { document.title = t('app.title'); } catch (e) {}
   }
 
   function syncTabbar(name) {
@@ -2418,6 +2918,8 @@
   });
 
   /* ---------------- init ---------------- */
+  const BUILD_TAG = 'Shiori v0.1 · b124';
+  applyI18n();
   applyTheme();
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {

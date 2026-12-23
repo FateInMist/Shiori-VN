@@ -145,6 +145,28 @@ svg{ width:20px; height:20px; display:block; flex:none; }
 .page-title{ font-size:24px; font-weight:800; letter-spacing:-.5px; margin:0; }
 .page-sub{ font-size:12px; color:var(--ink-3); margin-top:3px; }
 
+/* ---------- 发售日历 ---------- */
+.month-bar{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 16px 8px; }
+.month-label{ flex:1; text-align:center; font-size:16px; font-weight:800; letter-spacing:-.2px; color:var(--ink); }
+.month-bar .icon-btn{ flex:none; }
+#calBody > section{ margin-bottom:20px; }
+.cal-nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:2px 16px 12px; }
+.cal-week-label{
+  flex:1; text-align:center; font-size:13px; font-weight:750; letter-spacing:.2px;
+  color:var(--ink-2); background:var(--chip); border:1px solid var(--line);
+  border-radius:999px; padding:8px 14px;
+}
+.cal-nav .icon-btn:disabled{ opacity:.28; }
+.date-head{ display:flex; align-items:center; gap:8px; padding:12px 16px 10px; }
+.date-head span{ font-size:14px; font-weight:800; letter-spacing:-.1px; color:var(--ink); }
+.date-head i{
+  font-style:normal; font-size:11px; font-weight:700;
+  color:var(--brand); background:var(--brand-soft);
+  border-radius:999px; padding:2px 8px;
+}
+.date-head em{ font-style:normal; font-size:11px; font-weight:700; color:var(--ink-3); letter-spacing:.2px; }
+#calBody .empty{ padding:48px 24px; text-align:center; color:var(--ink-3); }
+
 .icon-btn{
   width:40px; height:40px; border-radius:50%;
   display:grid; place-items:center;
@@ -167,7 +189,17 @@ html[data-theme="light"] .icon-btn{ background:rgba(255,255,255,.85); }
 @keyframes fade{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
 
 /* ---------- home header ---------- */
-.home-top{ display:flex; justify-content:center; padding:14px 16px 12px; }
+.home-head{ padding:calc(14px + var(--safe-top)) 20px 4px; }
+.home-title-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:13px; }
+.home-title{ margin:0; font-size:29px; font-weight:850; letter-spacing:-.9px; color:var(--ink); line-height:1.1; }
+.home-icon-btn{
+  width:40px; height:40px; border-radius:14px; flex:none;
+  display:grid; place-items:center;
+  background:var(--card); border:1px solid var(--line); color:var(--brand);
+  transition:transform .18s var(--ease);
+}
+.home-icon-btn:active{ transform:scale(.92); }
+.home-icon-btn svg{ width:19px; height:19px; }
 .home-search{
   width:100%; height:48px; border-radius:999px;
   display:flex; align-items:center; gap:10px;
@@ -178,7 +210,54 @@ html[data-theme="light"] .icon-btn{ background:rgba(255,255,255,.85); }
   transition:border-color .18s, transform .18s var(--ease);
 }
 .home-search:active{ transform:scale(.985); border-color:var(--line-strong); }
-.home-search svg{ width:19px; height:19px; color:var(--ink-3); }
+.home-search svg{ width:19px; height:19px; color:var(--ink-3); flex:none; }
+
+/* ---------- 精选大卡 ---------- */
+.hero-card{
+  position:relative; margin:4px 16px 20px;
+  border-radius:24px; overflow:hidden;
+  background:var(--card); border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  min-height:196px; display:block;
+}
+.hero-card .cover.hero-cover{
+  position:absolute !important; inset:0 !important; width:100%; height:100%;
+  border-radius:24px; aspect-ratio:auto !important; min-height:196px;
+  border:0; box-shadow:none;
+}
+/* 大卡里的封面一律铺满裁切，不再走横版的 contain 规则 */
+.hero-card .cover.hero-cover > img.fade{
+  position:absolute !important; inset:0; width:100%; height:100%;
+  object-fit:cover !important; object-position:center 32%;
+  opacity:1 !important; z-index:1;
+}
+.hero-card .cover.hero-cover > img.bgfill{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; filter:blur(26px) saturate(1.2); transform:scale(1.18);
+  opacity:.55 !important; z-index:0;
+}
+.hero-card .cover.hero-cover .ph{ position:absolute; inset:0; z-index:0; }
+.hero-card::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(5,13,23,0) 24%, rgba(5,13,23,.55) 58%, rgba(5,13,23,.94) 100%);
+}
+.hero-info{
+  position:relative; z-index:2; display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:196px; padding:16px 18px 15px; gap:5px;
+}
+.hero-score{
+  align-self:flex-start; margin-bottom:auto;
+  display:inline-flex; align-items:center; gap:3px;
+  padding:5px 10px; border-radius:999px;
+  background:rgba(255,255,255,.14); backdrop-filter:blur(12px);
+  color:#FFD37A; font-size:12.5px; font-weight:800; letter-spacing:.2px;
+}
+.hero-title{
+  margin:0; font-size:19px; line-height:1.32; font-weight:800; letter-spacing:-.3px;
+  color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.5);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.hero-meta{ font-size:11.5px; font-weight:600; color:rgba(255,255,255,.72); }
 
 /* ---------- chips ---------- */
 .chips{
@@ -277,7 +356,7 @@ html[data-theme="light"] .quote-card{ background:linear-gradient(150deg,#FFFFFF,
 .nsfw.revealed::after{ display:none; }
 
 /* ---------- section heads ---------- */
-.section-head{ display:flex; align-items:baseline; justify-content:space-between; padding:18px 16px 10px; }
+.section-head{ display:flex; align-items:baseline; justify-content:space-between; padding:2px 16px 12px; }
 .section-title{ font-size:15px; font-weight:800; letter-spacing:-.2px; display:flex; align-items:center; gap:7px; }
 .section-title .dot{ width:6px; height:6px; border-radius:50%; background:var(--brand); }
 .section-more{ font-size:12px; color:var(--ink-3); font-weight:600; }
